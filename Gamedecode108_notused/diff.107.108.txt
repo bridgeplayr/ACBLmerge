@@ -1,0 +1,44 @@
+53,54c53
+< 	'Unit International Fund',
+<   'Unit Junior Fund', 'Unit Education Foundation', 'District International Fund',
+---
+>   'Unit Junior Fund', 'Unit Education Fund', 'District International Fund',
+498d496
+< 				if ($pBoardIdx) {
+509,537d506
+<       
+< 				} else { # $pBoardIdx is NULL, which means this was manually 
+< 								 # scored with no player movement details,
+< 								 # which also means $table and $dir are absent.  In that
+< 								 # case, enter players two at a time and hope it is only
+< 								 # a 4-player Indivdual game, since pIndex has only 4
+< 								 # entries. Each pIndex points to a pair of players, n
+< 								 # and n+1, separated by 8 bytes.  
+< 
+< 					# player i
+<         	$pEntry = unpack('V', substr($data, $pIndex[($i-1)/2] + 0x10 + 8 , 4));
+< 
+<         	# Ignore: Rare pair number reassignments with ACBLscore EDMOV command.
+< 					# $pairnum = $reassign[$i-1] if $reassign[$i-1];
+< 
+< 					($sc->{'entry'}{$pairnum}, $has_rank, $has_qual) = entry($data, $pEntry, $opt, $rankstr);
+<         	$has_overall_rankings = 1 if $has_rank;
+<         	$has_quals = 1 if $has_qual;
+<       
+< 					# player i+1
+< 					$pairnum++; 
+< 					$pEntry = unpack('V', substr($data, $pIndex[($i-1)/2] + 0x10 + 0x10 , 4));
+< 					# $string = sprintf "p=%#4x pEntry=%#4x\n",$p,$pEntry; # cutme 
+< 					# print "creating entry for player",$pairnum," at addr ", $string; # cutme 
+< 					($sc->{'entry'}{$pairnum}, $has_rank, $has_qual) = entry($data, $pEntry, $opt, $rankstr);
+< 					$has_overall_rankings = 1 if $has_rank;
+< 					$has_quals = 1 if $has_qual;
+< 					$i++;
+< 				}
+659a629
+>   
+891,892c861
+<         'wins' => unpack('C', substr($data, $pTME + 0x16, 1)) / 100  #RWG
+< #        'wins' => unpack('v', substr($data, $pTME + 0x16, 2)) / 100
+---
+>         'wins' => unpack('v', substr($data, $pTME + 0x16, 2)) / 100

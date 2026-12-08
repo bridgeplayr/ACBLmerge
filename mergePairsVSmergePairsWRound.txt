@@ -1,0 +1,65 @@
+49c49,50
+<   var ndataPerResult = (isindy ? 8 : 6) + 2 * hasContracts + hasLeads; // RWG indy & ETF
+---
+> /*  var ndataPerResult = (isindy ? 8 : 6) + 2 * hasContracts + hasLeads; // RWG indy & ETF */
+>   var ndataPerResult = (isindy ? 9 : 7) + 2 * hasContracts + hasLeads; // RWG indy & ETF & round
+55,56c56,57
+<       if (bb[i] === pair_id_nodir) { return [bb[i-2], bb[i-1], bb[i+3] + 'E', bb[i+4], bb[i+5], bb[i+6]]; }
+< 			                                    /* ns_score, mp_ns, ew_pair_id+'E', contr+res, ETF,    OL */
+---
+>       if (bb[i] === pair_id_nodir) { return [bb[i-2], bb[i-1], bb[i+3] + 'E', bb[i+4], bb[i+5], bb[i+6], bb[i+7]]; }
+> 			                                    /* ns_score, mp_ns, ew_pair_id+'E', contr+res, ETF,    OL      round*/
+70,71c71,72
+<       if (bb[i] === pair_id_nodir) { return [bb[i-2], bb[i-1], bb[i-3] + 'N', bb[i+1], bb[i+2], bb[i+3]]; }
+< 		                                     /* ew_score, mp_ew, ns_pair_id+'N', contr+res,  ETF,     OL RG */
+---
+>       if (bb[i] === pair_id_nodir) { return [bb[i-2], bb[i-1], bb[i-3] + 'N', bb[i+1], bb[i+2], bb[i+3], bb[i+4]]; }
+> 		                                     /* ew_score, mp_ew, ns_pair_id+'N', contr+res,  ETF,     OL     round RG */
+79,86c80,87
+<     	if (bb[i+2] === player_id) { return [bb[i],   bb[i+1], bb[i+3], bb[i+6], bb[i+7], bb[i+8], bb[i+9], bb[i+10]]; } // RWG indy
+< 	  	/* n_player_id                    ns_score,   mp_ns, pard_id(s), opp1_id(e), opp2_id(w), contr+res, ETF, OL RWG indy */
+<     	if (bb[i+3] === player_id) { return [bb[i],   bb[i+1], bb[i+2], bb[i+6], bb[i+7], bb[i+8], bb[i+9], bb[i+10]]; } // RWG indy
+< 	  	/* s_player_id                    ns_score,   mp_ns, pard_id(n), opp1_id(e), opp2_id(w), contr+res, ETF, OL RWG indy */
+<     	if (bb[i+6] === player_id) { return [bb[i+4], bb[i+5], bb[i+7], bb[i+2], bb[i+3], bb[i+8], bb[i+9], bb[i+10]]; } // RWG indy
+< 	  	/* e_player_id                    ew_score,   mp_ew, pard_id(w), opp1_id(n), opp2_id(s), contr+res, ETF, OL RWG indy */
+<     	if (bb[i+7] === player_id) { return [bb[i+4], bb[i+5], bb[i+6], bb[i+2], bb[i+3], bb[i+8], bb[i+9], bb[i+10]]; } // RWG indy
+< 	  	/* w_player_id                    ew_score,   mp_ew, pard_id(e), opp1_id(n), opp2_id(s), contr+res, ETF, OL RWG indy */
+---
+>     	if (bb[i+2] === player_id) { return [bb[i],   bb[i+1], bb[i+3], bb[i+6], bb[i+7], bb[i+8], bb[i+9], bb[i+10], bb[i+11]]; }
+> 	  	/* n_player_id                    ns_score,   mp_ns, pard_id(s), opp1_id(e), opp2_id(w), contr+res, ETF, OL,round RWG */
+>     	if (bb[i+3] === player_id) { return [bb[i],   bb[i+1], bb[i+2], bb[i+6], bb[i+7], bb[i+8], bb[i+9], bb[i+10], bb[i+11]]; }
+> 	  	/* s_player_id                    ns_score,   mp_ns, pard_id(n), opp1_id(e), opp2_id(w), contr+res, ETF, OL,round RWG */
+>     	if (bb[i+6] === player_id) { return [bb[i+4], bb[i+5], bb[i+7], bb[i+2], bb[i+3], bb[i+8], bb[i+9], bb[i+10], bb[i+11]]; }
+> 	  	/* e_player_id                    ew_score,   mp_ew, pard_id(w), opp1_id(n), opp2_id(s), contr+res, ETF, OL,round RWG */
+>     	if (bb[i+7] === player_id) { return [bb[i+4], bb[i+5], bb[i+6], bb[i+2], bb[i+3], bb[i+8], bb[i+9], bb[i+10], bb[i+11]]; }
+> 	  	/* w_player_id                    ew_score,   mp_ew, pard_id(e), opp1_id(n), opp2_id(s), contr+res, ETF, OL,round RWG */
+91,94c92,95
+<     	if (bb[i+2] === pair_id_nodir) { return [bb[i],   bb[i+1], bb[i+5], bb[i+6], bb[i+7], bb[i+8]]; }
+< 	  	/* ns_pair_id                         ns_score,   mp_ns, ew_pair_id, contr+res, ETF,   OL RG */
+<     	if (bb[i+5] === pair_id_nodir) { return [bb[i+3], bb[i+4], bb[i+2], bb[i+6], bb[i+7], bb[i+8]]; }
+< 	  	/* ew_pair_id                           ew_score, mp_ew, ns_pair_id, contr+res, ETF,   OL RG */
+---
+>     	if (bb[i+2] === pair_id_nodir) { return [bb[i],   bb[i+1], bb[i+5], bb[i+6], bb[i+7], bb[i+8], bb[i+9]]; }
+> 	  	/* ns_pair_id                         ns_score,   mp_ns, ew_pair_id, contr+res, ETF,   OL,   round RG */
+>     	if (bb[i+5] === pair_id_nodir) { return [bb[i+3], bb[i+4], bb[i+2], bb[i+6], bb[i+7], bb[i+8], bb[i+9]]; }
+> 	  	/* ew_pair_id                           ew_score, mp_ew, ns_pair_id, contr+res, ETF,   OL,   round RG */
+205c206
+<   var bnum, pscore, nscore, pct, cname;
+---
+>   var bnum, round, pscore, nscore, pct, cname; // RWG round
+280c281
+<   	d.write('<thead><tr><td>Board<\/td><td class="left">Pard<\/td><td class="right">Plus<\/td><td class="right">Minus<\/td><td class="right">Pts<\/td><td class="right">Pct<\/td>'); // RWG indy
+---
+>   	d.write('<thead><tr><td>Bd<\/td><td>Rnd<\/td><td class="left">Pard<\/td><td class="right">Plus<\/td><td class="right">Minus<\/td><td class="right">Pts<\/td><td class="right">Pct<\/td>'); // RWG indy & round
+282c283
+<   	d.write('<thead><tr><td>Board<\/td><td class="right">Plus<\/td><td class="right">Minus<\/td><td class="right">Pts<\/td><td class="right">Pct<\/td>');
+---
+>   	d.write('<thead><tr><td>Bd<\/td><td>Rnd<\/td><td class="right">Plus<\/td><td class="right">Minus<\/td><td class="right">Pts<\/td><td class="right">Pct<\/td>'); // RWG round
+329c330,332
+< 		// RWG indy
+---
+> 		round = isindy ? rs[7+hasContracts] : rs[5+hasContracts]; // RWG round - follows 'Olead'
+> 
+> 		// RWG indy & round
+330a334
+> 			          '<td class="left">' + round + '<\/td>' + 

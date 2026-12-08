@@ -1,0 +1,15 @@
+# Editor backup files
+*.tmp
+*.swpt
+
+# gvim / vim / VSCode swap files
+*.*un~
+*.*~
+.#*
+
+# Windows junk
+Thumbs.db
+desktop.ini
+
+# Runtime/generated files
+*.log

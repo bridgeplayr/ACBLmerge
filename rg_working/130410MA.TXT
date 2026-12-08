@@ -1,0 +1,45 @@
+
+EVENT>Non Life Master                                                 |Page> 1
+------------------------,---------------------,----------------------- ---------
+DATE>April 10, 2013     |CLUB NO.>196253      | 04/15/2013 12:59
+---------------------,-- --------------------- -----------,---------------------
+DIR> Robert Peery    |RATING>Club Masterpoint (80% Open)  |GAME>WIN-LOSS
+----------,---------- ,-------------------------,--------- ---------------------
+ROUNDS> 3 |BDS/RD>  6 |MP LIMITS>300            |CLUB>Albany Duplicate Bridge C
+---------- ----------- ------------------------- -------------------------------
+PAIRS>   4
+--------------------------,--------,----------------------,--------,---------,-------,---------,
+                          | Master |                      | Master |         |       | Overall |
+ No Name                  | Points |Name                  | Points |    Wins | Score |   Rank  |
+-------------------------- -------- ---------------------- -------- --------- ------- --------- 
+  1 Mary Fell               0.18    Ruby Miller             0.18         2       2.25       
+    Corvallis OR                    Scio OR                                   
+
+  2 Ellen Goodemoot         0.07    Delores Clark           0.07         1       1.25       
+    Philomath OR                    Tangent OR                                
+
+  3 Edna Funk               0.11    Ardi Berreth            0.11         1.50    1.50       
+    Albany OR                       Albany OR                                 
+
+  4 Sandra Krantz           0.07    Marilee Fitzpatrick     0.07         1       1.00       
+    Albany OR                       Albany OR                                 
+
+                                                               TOTALS    6.00    6.00
+
+                                      Non Life Master                                       
+
+                                         **ROUND**                                          
+TEAM #         1         2         3
+  \/
+   1>        v4 5      v3 0      v2 1   
+               W       TIE        WT
+
+   2>        v3 5     v4 -5     v1 -1   
+               W         L        LT
+
+   3>       v2 -5      v1 0      v4 5   
+               L       TIE         W
+
+   4>       v1 -5      v2 5     v3 -5   
+               L         W         L
+

@@ -1,0 +1,33 @@
+											      >	# 1-2-2023  -  Release 1.09 RWG
+											      >	# Kevin K found the first team game with more than 4 players on a team.  This
+											      >	# necessitated finding the number of matches played by each player as well as
+											      >	# how many wins each player earned.  This data is in the player structure at
+											      >	# offsets 0x44 and 0x42 respectively, according to Matthew Kidd's
+											      >	# documentation, which I verified from the test case.  
+											      >	#
+											      >	# The change is required because Matthew did not create a hash labeled
+											      >	# "matches_played" in the player hash at offset 0x44.  I created it, and also
+											      >	# noted that hash label "team_wins" contained the data from offset 0x44
+											      >	# instead of from offset 0x42; so I corrected that.
+											      >	#
+											      >	# This will necessitate a concomitant change to ACBLgamedump.pl so that it
+											      >	# will print the new hash label "matches_played", as well as correct the 
+											      >	# values in "team_wins", which currently shows the number of matches played.
+											      >	#
+											      >	# 30-Sep-2022 - I found a way to run a 2-table Howell movement using Bridgemates 
+											      >	# where points are awarded.  Below change 1.09 prevented printing the board
+											      >	# results, so roll back to version 1.08.  Also must roll back rg.pl
+											      >	#
+											      >	# xxxx cancelled 28-Feb-2022 - Release RWG - 1.09  Corrects for 2-table Howell game, 
+											      >	# xxxx											
+											      >	# xxxx											
+											      >	#
+											      >					# Below was a bogus change:  1.09 ! roll back to 1.08 
+											      >					# if ($highest_pairnum == 4) {
+											      >					# for a 2-table Howell, manually scored, there are no board s
+											      >					# pBoardIdx points to a table with no scores / board.  So for
+											      >					# 	$pBoardIdx = 0; # RWG debug Howell 2-table
+											      >					# }
+  $pl->{'team_wins'} = unpack('v', substr($data, $p + 0x44, 2)) / 100;			      |	# $pl->{'team_wins'} = unpack('v', substr($data, $p + 0x44, 2)) / 100;
+											      >	  $pl->{'team_wins'} = unpack('v', substr($data, $p + 0x42, 2)) / 100;
+											      >	  $pl->{'matches_played'} = unpack('v', substr($data, $p + 0x44, 2)) / 100; # added 1/2/2023 

@@ -1,0 +1,11 @@
+\ACBLmerge\ACBLmerge.pl -pdf 120319a.pdf -r 120319a.txt -h \dmpro\03-19-12a.bri -mp -tm -dm -as -dd -fs -w -o -b
+\ACBLmerge\ACBLmerge.pl -pdf 120320a.pdf -r 120320a.txt -h \dmpro\03-20-12a.bri -mp -tm -dm -as -dd -fs -w -o -b
+\ACBLmerge\ACBLmerge.pl -pdf 120320e.pdf -r 120320e.txt -h \dmpro\03-20-12e.bri -mp -tm -dm -as -dd -fs -w -o -b
+\ACBLmerge\ACBLmerge.pl -pdf 120321e.pdf -r 120321e.txt -h \dmpro\03-21-12e.bri -mp -tm -dm -as -dd -fs -w -o -b
+\ACBLmerge\ACBLmerge.pl -pdf 120323e.pdf -r 120323e.txt -h \dmpro\03-23-12e.bri -mp -tm -dm -as -dd -fs -w -o -b
+\ACBLmerge\ACBLmerge.pl -pdf 120326a.pdf -r 120326a.txt -h \dmpro\03-26-12a.bri -mp -tm -dm -as -dd -fs -w -o -b
+\ACBLmerge\ACBLmerge.pl -pdf 120327a.pdf -r 120327a.txt -h \dmpro\03-27-12a.bri -mp -tm -dm -as -dd -fs -w -o -b
+\ACBLmerge\ACBLmerge.pl -pdf 120327e.pdf -r 120327e.txt -h \dmpro\03-27-12e.bri -mp -tm -dm -as -dd -fs -w -o -b
+\ACBLmerge\ACBLmerge.pl -pdf 120328e.pdf -r 120328e.txt -h \dmpro\03-28-12e.bri -mp -tm -dm -as -dd -fs -w -o -b
+\ACBLmerge\ACBLmerge.pl                  -r 120329a.txt -mp -tm -dm -as -fs -w -o
+

@@ -1,0 +1,712 @@
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+  
+The results file does not appear to be an ACBLscore results file because none
+of the following lines was found in it:
+
+  PAIRS IN STRAT ...
+  PAIRS>
+  TEAMS IN STRAT ...
+  TEAMS>
+  PLAYERS IN STRAT ...
+  PLAYERS>
+  
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+  
+The results file does not appear to be an ACBLscore results file because none
+of the following lines was found in it:
+
+  PAIRS IN STRAT ...
+  PAIRS>
+  TEAMS IN STRAT ...
+  TEAMS>
+  PLAYERS IN STRAT ...
+  PLAYERS>
+  
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+  
+The results file does not appear to be an ACBLscore results file because none
+of the following lines was found in it:
+
+  PAIRS IN STRAT ...
+  PAIRS>
+  TEAMS IN STRAT ...
+  TEAMS>
+  PLAYERS IN STRAT ...
+  PLAYERS>
+  
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+  
+The results file does not appear to be an ACBLscore results file because none
+of the following lines was found in it:
+
+  PAIRS IN STRAT ...
+  PAIRS>
+  TEAMS IN STRAT ...
+  TEAMS>
+  PLAYERS IN STRAT ...
+  PLAYERS>
+  
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+Can't use an undefined value as an ARRAY reference at C:\ACBLmerge\ACBLmerge.pl line 801.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+  
+The results file does not appear to be an ACBLscore results file because none
+of the following lines was found in it:
+
+  PAIRS IN STRAT ...
+  PAIRS>
+  TEAMS IN STRAT ...
+  TEAMS>
+  PLAYERS IN STRAT ...
+  PLAYERS>
+  
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+  
+The results file does not appear to be an ACBLscore results file because none
+of the following lines was found in it:
+
+  PAIRS IN STRAT ...
+  PAIRS>
+  TEAMS IN STRAT ...
+  TEAMS>
+  PLAYERS IN STRAT ...
+  PLAYERS>
+  
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+Can't use an undefined value as an ARRAY reference at C:\ACBLmerge\ACBLmerge.pl line 5357, <FILE> line 34.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+Illegal division by zero at C:\ACBLmerge\ACBLmerge.pl line 1907.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+  
+The results file does not appear to be an ACBLscore results file because none
+of the following lines was found in it:
+
+  PAIRS IN STRAT ...
+  PAIRS>
+  TEAMS IN STRAT ...
+  TEAMS>
+  PLAYERS IN STRAT ...
+  PLAYERS>
+  
+  
+The results file does not appear to be an ACBLscore results file because none
+of the following lines was found in it:
+
+  PAIRS IN STRAT ...
+  PAIRS>
+  TEAMS IN STRAT ...
+  TEAMS>
+  PLAYERS IN STRAT ...
+  PLAYERS>
+  
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+Illegal division by zero at C:\ACBLmerge\ACBLmerge.pl line 784.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+Illegal division by zero at C:\ACBLmerge\ACBLmerge.pl line 784.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+Can't use an undefined value as an ARRAY reference at C:\ACBLmerge\ACBLmerge.pl line 801.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.
+iPhone customized output is only generated for pair events. The -iPhone switch
+will be ignored.

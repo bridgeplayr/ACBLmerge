@@ -1,0 +1,111 @@
+225a226,227
+> @mp = 0,0,0 ; # Initialize for case of NO MASTERPOINT game
+> 
+235a238
+> 	if (exists $gm->{'event'}[$e]{'club'}) { # when rating = "Sectional" & rating_id = 5;
+237c240,247
+< 	$club_num     = $gm->{'event'}[$e]{'club_num'} ;
+---
+> 	} else {
+> 		$club       = ' ';
+> 	}
+> 	if (exists $gm->{'event'}[$e]{'club_num'}) {# when rating = "Sectional" & rating_id = 5;
+> 		$club_num   = $gm->{'event'}[$e]{'club_num'};
+> 	} else {
+> 		$club_num   = '0';
+> 	}
+243a254
+> 	if (exists $gm->{'event'}[$e]{'director'}) {# when rating = "Sectional" & rating_id = 5;
+244a256,258
+> 	} else {
+> 		$director   = ' ';
+> 	}
+251a266
+> 	if (scalar(@sections) > 1) { #if more than 1 section, determine combining and ranking
+253c268,271
+< 	$ranking_together  = scalar @$combined_sectsaref > 1 ; # flag indicating we are combining AND ranking more than 1 section
+---
+> 		$ranking_together  = scalar @{$combined_sectsaref} > 1 ; # flag indicating we are combining AND ranking more than 1 section
+> 	} else {
+> 		$ranking_together  = 0;
+> 	}
+528c546
+< 				$adjusted += $pairhash{$pr}{'score_adjustment'} ;
+---
+> 				$adjusted += $pairhash{$pr}{'score_adjustment'} if $pairhash{$pr}{'score_adjustment'} < 0;
+608c626,628
+< 			$Overall_flag++ if $pairhash{$pair_id}{'rank'}[0]{'overall_rank_low'} > 0 ; #check only A strat ([0]) since it's always there
+---
+> 			$Overall_flag++ if exists $pairhash{$pair_id}{'rank'}[0]{'overall_rank_low'} and
+> 																$pairhash{$pair_id}{'rank'}[0]{'overall_rank_low'} > 0 ; 
+> 			#check only A strat ([0]) since it's always there
+633a654,655
+> 	my $highest_team_or_pairnum = $isbam ?  $schash{'highest_teamnum'} : $schash{'highest_pairnum'}; 
+> 	# my $highest_pairnum = $schash{'highest_pairnum'}; 
+652a675
+> 				next if $NSpair > $highest_team_or_pairnum ; # snafus happen
+662a686
+> 				next if $EWpair > $highest_team_or_pairnum ; # snafus happen
+723c747,748
+< 				} elsif ( $NSscore > 0 ) { # print only the positive score, either EW or NS, not both
+---
+> 				} elsif ( $NSscore == -$EWscore ) { # print only the positive score, either EW or NS, not both
+> 				 	if ( $NSscore > 0 ) { # print only the positive score, either EW or NS, not both
+725c750
+< 				} elsif ($EWscore > 0 ) {
+---
+> 					} else {
+726a752
+> 					}
+728a755,756
+> 				} elsif ($NSscore != -$EWscore ) { # diff scores for NS and EW?  it happens.
+> 					$line{$Sctn_NSpair} =   sprintf "%5d %5d  ", $NSscore, $EWscore ;
+793c821
+< 			$line = sprintf "DATE>%-19s|SANCTION>%-10s| %10s %5s|EVENT CODE>%04u\n", $date, $sanction, $slash_date, $time, $event_code;
+---
+> 			$line = sprintf "DATE>%-19s|SANCTION>%-10s| %10s %5s|EVENT CODE>%04s\n", $date, $sanction, $slash_date, $time, $event_code;
+831c859
+< 		$spacefill = 26 - length $PAIRSINSTRATstring if not $Overall_flag ;
+---
+> 		$spacefill = 28 - length $PAIRSINSTRATstring if not $Overall_flag ;
+836c864
+< 		$line1 .= "\n" .  ' ' x 26 if $Overall_flag;
+---
+> 		$line1 .= "\n" .  ' ' x 26 if not $Overall_flag;
+937a966,975
+> 	# Inhibit Pct column for Indy game with manual scoring. Check for zero
+> 	# pct scores for all players of Indy game.
+> 	$pct=0;
+> 	foreach my $pair (1..$highest_pairnum) {
+> 		my $pair_id = "$pair" . "$d" ; # number + 'N' or 'E' (Mitchell) or '' (Howell)
+> 		if ( exists $pairhash{$pair_id} ) { ; # skip over missing pairs
+> 			$pct  += $pairhash{$pair_id}{'pct'};
+> 		}
+> 	}
+> 	if ($pct > 0) {
+941a980
+> 	}
+1005a1045
+> 		next if $pct == 0 and $score_final == 0; # occasional dummy player entry created; ignore it
+1068a1109,1111
+> 			# handle odd case where strat B player has only rank[0] array, and
+> 			# NOT rank[1] array.  Go figger.
+> 			if (exists $pairhash{$pair_id}{'rank'}[1]) {
+1079a1123
+> 			} else { $srb = $sra; $orb = $ora; $qb = $qa } # guessing here
+1201c1245
+< 		$line .= sprintf " %6.2f", $pct ;
+---
+> 		$line .= sprintf " %6.2f", $pct if $pct > 0;
+1206c1250
+< 				$line .= sprintf "    %-4.2f", $pairhash{$pair_id}{'score_adjustment'} ;
+---
+> 				$line .= sprintf "   %5.2f", $pairhash{$pair_id}{'score_adjustment'} ;
+1256c1300
+< 				print RESULTS "$line2" ;
+---
+> 					print RESULTS "$line2" if (length $line2) > 1 ;
+1278c1322
+< 					print RESULTS "$line\n\n" ;
+---
+> 						print RESULTS "$line\n" ;

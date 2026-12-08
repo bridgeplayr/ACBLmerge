@@ -1,0 +1,19 @@
+Lead Solver changelog
+
+1.0.2 - 2014-12-02
+  - Include Mac OS X and Debian executables (previously only Windows)
+  - Tidied up code for clean compilation on Mac OS X and Linux/Unix.
+    - Switched to getRealtime() to accurately measure elapsed wall
+      clock time on non-Windows platforms.
+    - Made minor corrections to prevent compilations warnings on some platforms.
+  - Added Mac OS X and Linux/Unix compilation details to comments at start of file.
+  - Bumped batch size from 16 deals to 50 deals to use DDS more efficiently while
+    still frequently reporting progress to user.
+  - Switched to DDS 2.8.0 (runs about 15% faster).
+  - Added -p (force PBN) switch.
+
+1.0.1 - 2014-11-06
+  - Switched to DDS 2.7.0, the latest version (runs about 20% faster).
+
+1.0.0 - 2013-11-29
+  - Original version

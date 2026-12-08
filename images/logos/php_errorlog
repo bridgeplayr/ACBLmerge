@@ -1,0 +1,2 @@
+[03-Feb-2018 20:25:57 CST6CDT] PHP Parse error:  syntax error, unexpected '"', expecting ')' in /home/acbridge/public_html/images/logos/logo.php on line 5
+[03-Feb-2018 20:32:59 CST6CDT] PHP Parse error:  syntax error, unexpected 'class' (T_CLASS), expecting ',' or ')' in /home/acbridge/public_html/images/logos/logo.php on line 59

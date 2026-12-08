@@ -1,0 +1,261 @@
+Event info:
+     "event" : [ {
+            "strat" : [
+               { "table_basis" : 0,
+                  "ribbon_depth" : 0,
+                  "letter" : "A",
+                  "min_mp" : 0,
+                  "overall_award_depth" : 0,
+                  "first_overall_award" : 0,
+                  "pigmentation_breakdown" : { 
+			               "session" : [ { "pct" : 100, "type" : "B", "mp" : 1.5 } ],
+			               "section" : [ { "pct" : 100, "type" : "B", "mp" : 1.5 } ],
+ 			               "overall" : [ { "pct" : 100, "type" : "B", "mp" : 2.5 } ]
+                  },
+                  "mpt_factor" : 1,
+                  "ribbon_color" : "",
+                  "max_mp" : 0,
+                  "club_pct_open_rating" : 100
+               },
+               {
+		...           "letter" : "B"
+		              "mpt_factor" : 0.8,
+                  "ribbon_color" : "",
+                  "max_mp" : 1400,
+                  "club_pct_open_rating" : 80
+               },
+               {
+		...           "letter" : "C"
+                  "mpt_factor" : 0.8,
+                  "ribbon_color" : "",
+                  "max_mp" : 400,
+                  "club_pct_open_rating" : 80
+               }
+            ],
+            "event_id" : 1,
+            "date" : "February 5, 2015",
+            "final_session_flag" : 1,
+            "nsessions" : 1,
+            "event_type_id" : 0,
+            "club" : "Albany Duplicate Bridge C",
+            "event_scoring" : "Matchpoints",
+            "mp_rating" : {
+               "p-factor" : 1,
+               "s-factor" : 0,
+               "t-factor" : 1.25 },
+            "club_num" : "196253",
+            "qual_event_code" : "",
+            "modification_timestamp" : "2015-02-05T11:35:26",
+            "club_game_type" : "Open",
+            "hand_set" : "",
+            "mp_award_revision_num" : 13,
+            "club_session_num" : 11,
+            "tournament_flag" : 0,
+            "event_name" : "Open Pairs",
+            "event_type" : "Pairs",
+            "session_name" : "Thursday Aft",
+            "combining_and_ranking" : [ [ [ "A" ] ] ],
+            "non_ACBL_flag" : 0,
+            "consolation_flag" : 0,
+            "event_scoring_id" : 0,
+            "nstrats" : 3,
+            "section" : {
+               "A" : {
+                  "max_results_per_board" : 9,
+                  "entry" : {
+
+Entries:
+	For a Mitchell movement, entries are indexed by number and direction (N ? North-South, E ? East-West), e.g. 3E. 
+	For a Howell movement, entries are indexed by a number. Check {'section'}{'is_howell'}
+
+	For board results (see #1), pair numbers are numeric.  Postfix the pair number with N or E for
+	Mitchell movements to get the index of the pair entries.
+  "entry" : {
+				...
+    - no award example -
+                   "10E" : { "pct" : 47.99,
+                      "score_final" : 103.65,
+                      "score_carrover" : 0,
+                      "score_session" : 103.65,
+                      "score_unscaled" : 99.81,
+                      "player" : [ 
+                       { "country" : "US",
+                         "fname" : "Richard",
+                         "acbl_rank_letter" : "H",
+                         "state" : "OR",
+                         "city" : "Corvallis",
+                         "mp_total" : 2568,
+                         "acbl_rank" : "Bronze Life Master",
+                         "lname" : "Garvin",
+                         "team_wins" : 0,
+                         "pnum" : "P889224"
+                       },
+		                   { "country" : "US",
+                         "fname" : "Hon-Chung",
+                         "acbl_rank_letter" : "H",
+                         "state" : "OR",
+                         "city" : "Albany",
+                         "mp_total" : 2032,
+                         "acbl_rank" : "Bronze Life Master",
+                         "lname" : "Ko",
+                         "team_wins" : 0,
+                         "pnum" : "R747613"
+                       } ],
+                      "nboards" : 26,
+                      "strat_num" : 1,
+                      "score_handicap" : 0,
+                      "score_adjustment" : 0,
+                      "eligibility" : 0,
+                      "rank" : [ 
+                          { "section_rank_low" : 0,
+                            "overall_rank_high" : 0,
+                            "qual_flag" : 0,
+                            "overall_rank_low" : 0,
+                            "rank" : 9,
+                            "section_rank_high" : 0
+                          } 
+                      ],
+                      "mp_average" : 2300
+                      } # 10E
+                    },
+   - award example -
+                   "3E" : {
+                      "pct" : 52.17,
+                      "score_final" : 112.69,
+                      "score_carrover" : 0,
+                      "score_session" : 112.69,
+                      "score_unscaled" : 112.69,
+                      "player" : [ 
+                       { "country" : "US",
+                         "fname" : "Jay",
+Award:
+	Award subfields are an array of arrays
+	Masterpoint awards can be a combination of up to three pigmentation types where the pigmentations are 
+	Black (B)
+	Silver (S)
+	Red (R)
+	Gold (G)
+	Platinum (P). 
+	Accordingly, the outer array will be 0-3 elements depending on the number of pigmentation type. 
+	Each inner array, contains the following fields:
+		Masterpoints
+		Pigmentation Letter
+		Award Reason
+		Award Reason Code
+	
+                         "award" : {
+                         	  "previous" : [],
+                         	  "current"  : [ [ 0.39, "B", "OA", 1 ] ],
+                         	  "total"    : [ [ 0.39, "B", "OA", 1 ] ]
+                         },
+                         "acbl_rank_letter" : "G",
+                         "state" : "OR",
+                         "city" : "Albany",
+                         "mp_total" : 795,
+                         "acbl_rank" : "Life Master",
+                         "lname" : "Schriner",
+                         "team_wins" : 0,
+                         "pnum" : "J625179"
+                       },
+                       { "country" : "US",
+                         "fname" : "Marty",
+                         "award" : {
+                          "previous" : [],
+                          "current" : [ [ 0.39, "B", "OA", 1 ] ],
+                          "total" : [ [ 0.39, "B", "OA", 1 ] ]
+                         },
+                         "acbl_rank_letter" : "C",
+                         "state" : "OR",
+                         "city" : "Albany",
+                         "mp_total" : 359,
+                         "acbl_rank" : "Sectional Master",
+                         "lname" : "Heer",
+                         "team_wins" : 0,
+                         "pnum" : "6310168"
+                       }
+                     ],
+                     "award" : {
+                       "previous" : [],
+                       "current" : [ [ 0.39, "B", "OA", 1 ] ],
+                       "total" : [ [ 0.39, "B", "OA", 1 ] ]
+                     },
+                     "nboards" : 27,
+                     "strat_num" : 2,
+                     "score_handicap" : 0,
+                     "score_adjustment" : 0,
+                     "eligibility" : 0,
+                     "rank" : [
+                        { "section_rank_low" : 4,
+                          "overall_rank_high" : 0,
+                          "qual_flag" : 0,
+                          "overall_rank_low" : 0,
+                          "rank" : 4,
+                          "section_rank_high" : 0 },
+                        { "section_rank_low" : 0,
+                          "overall_rank_high" : 0,
+                          "qual_flag" : 0,
+                          "overall_rank_low" : 0,
+                          "rank" : 4,
+                          "section_rank_high" : 0 }
+                     ],
+                     "mp_average" : 577
+              }, # 3E
+
+Movement info:
+        "movement_type" : "Mitchell",
+        "highest_pairnum" : 11,
+        "modification_timestamp" : "2015-02-05T15:30:04",
+        "is_howell" : 0,
+        "ntables" : 11,
+        "is_web" : 0,
+        "is_barometer" : 0,
+        "letter" : "A",
+        "board" : {
+        	"33" : [
+      ...
+
+Board results:
+	Round #
+	Table #
+	N-S Pair 
+	N-S Raw Score
+	N-S Score
+	E-W Pair #
+	E-W Raw Score
+	E-W Score
+	Contract Level (BWS)
+	Contract Denomination (BWS) 
+	Declarer (BWS)
+	Contract Result (BWS)
+	Opening Lead (BWS)
+
+"33" : [ 
+	[  1, 11, "11", 130, 6, 11, -130, 2, 3, "C", "S",  1, "SJ" ],
+	[  2, 10, "10", 50,  1,  9,  -50, 7, 3, "D", "W", -1, "C10" ],
+   ...
+  ],
+"32" : [
+   ...
+                  }, # "board"
+                  "maximum_score" : 216,
+                  "nboards" : 33,
+                  "board_top" : 8,
+                  "is_scored" : 1,
+                  "boards_per_round" : 3,
+                  "rounds" : 9,
+                  "is_bam" : 0
+               }  # "A" section
+            },  # "section"
+            "director" : "Robert Peery",
+            "continuous_pairs_flag" : 0,
+            "session_num" : 1,
+            "event_code" : "",
+            "sanction" : "",
+            "stratify_by_avg_flag" : 0,
+            "senior_event_flag" : 0
+         } # event hash
+      ], # event array
+      "ACBLscore_version" : "7.90"
+   } # top level hash
+] # top level array
+            

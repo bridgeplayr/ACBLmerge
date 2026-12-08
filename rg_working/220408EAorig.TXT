@@ -1,0 +1,45 @@
+
+EVENT>Friday Evening Pairs                                            |Page> 1
+------------------------,---------------------,----------------------- ---------
+DATE>April 8, 2022      |CLUB NO.>138248      | 04/08/2022 20:57
+---------------------,-- --------------------- -----------,---------------------
+DIR> Eileen Milligan |RATING>Club Masterpoint (Open)      |GAME>VICTORY POINT
+----------,---------- ,-------------------------,--------- ---------------------
+ROUNDS> 3 |BDS/RD>  6 |MP LIMITS>None           |CLUB>Corvallis Duplicate Bridg
+---------- ----------- ------------------------- -------------------------------
+PAIRS>   4
+--------------------------,--------,----------------------,--------,---------,-------,---------,
+                          | Master |                      | Master |         |       | Overall |
+ No Name                  | Points |Name                  | Points |    Wins | Score |   Rank  |
+-------------------------- -------- ---------------------- -------- --------- ------- --------- 
+  1 Mary Marsh-King         0.09    Mary Moore              0.09         15      15.00       
+    Corvallis OR                    Corvallis OR                              
+
+  2 Virginia Weis           0.09    Richard Turnbull        0.09         25      25.00       
+    Corvallis OR                    Corvallis                                 
+
+  3 Pat Moore               0.09    Janice Boger            0.09         27      27.00       
+    Corvallis OR                    Corvallis OR                              
+
+  4 Richard Garvin          0.27    Eileen Milligan         0.27         53      53.00       
+    Corvallis OR                    Corvallis OR                              
+
+                                                               TOTALS  120.00  120.00
+
+                                    Friday Evening Pairs                                    
+
+                                         **ROUND**                                          
+TEAM #         1         2         3
+  \/
+   1>        v2 9     v3 -33    v4 -24  
+              14         0         1
+
+   2>       v1 -9     v4 -33    v3 24   
+               6         0        19
+
+   3>       v4 -9     v1 33     v2 -24  
+               6        20         1
+
+   4>        v3 9     v2 33     v1 24   
+              14        20        19
+

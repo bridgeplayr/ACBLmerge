@@ -1,0 +1,49 @@
+ACBLmerge.pl
+
+ 1.3.8RWG - 27-Apr-2018 - Added extra
+ parameter 'isindy' in return argument list for function boarddata to improve individual movement recap.  
+ Added missing player numbers to boarddata array 'b' for individual game.  E.g.
+ WAS (extra spaces to emphasize added fields)
+ [420,0.50,"5",    -420,0.50,    "3","4S N","DK",420,0.50,"8",    -420,0.50,    "6","4S N","D4"]
+ IS
+ [420,0.50,"5","7",-420,0.50,"4","3","4S N","DK",420,0.50,"8","1",-420,0.50,"2","6","4S N","D4"]
+
+N.B. this also required changes to: 
+rg.pl
+ACBLmergePairs.js
+Read my word docs "changes for indy games.docx" & "boarddata comparison pairs vs indy.docx" for details.
+
+ 1.3.7RWG - 5-Apr-2018 - Changes default filename for HR pdf from .pdf to .PDF
+ 1.3.6RWG - 21-Dec-2017 - Fixes bug in js sub 'recap' when ew_score=~AVE+/AVE-
+ My version of ACBLmerge.pl 1.3.5RWG includes support for homestyle pairs and individual movements.
+ Current supported version from Matthew is 1.3.5.
+
+
+
+ACBLgamedecode.pm
+My version adds two small changes from the released version "4".
+$ diff ACBLgamedecode.pm Gamedump106/
+229c229
+<   $ev->{'handicap_type_id'} = unpack('C', substr($data, $p + 0x8d, 1));
+---
+>   $ev->{'handicap_type_id'} = unpack('c', substr($data, $p + 0x8d, 1));
+830c830
+<         'wins' => unpack('v', substr($data, $pTME + 0x16, 1)) / 100
+---
+>         'wins' => unpack('v', substr($data, $pTME + 0x16, 2)) / 100
+
+
+
+ACBLgamedump.pl
+No substantive changes from released version 1.0.6  My version calls it 1.0.3
+Go figger.
+
+
+
+rg.pl
+Current version is 3.0.4, and aside from notes listing the features added,
+the current version corrects a ton of Perl warnings after upgrading to Perl 5.24
+As a result I changed the names of several vars that ended with "ptr" to "hash",
+to more accurately reflect their meanings.  These corrections muddied the waters
+considerably when looking at the diffs between versions 3.0.2 and 3.0.3 and 3.0.4.
+I'm just plain sorry about that.

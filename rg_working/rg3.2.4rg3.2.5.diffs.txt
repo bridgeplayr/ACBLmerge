@@ -1,0 +1,183 @@
+3c3
+< # Copyright 2019 Firish SW LLC
+---
+> # Copyright 2019 Richard Garvin, Firish SW LLC
+55a56
+> my $EXIT_FILE_DNE_OR_ZEROLEN_ERR = -1;
+56a58
+> my $EXIT_OUTFILE_ERR       =   -3;
+58c60
+< my $ERR_NOT_GAME_FILE    = -257;
+---
+> my $EXIT_ERR_NOT_GAME_FILE = -257;
+60c62
+< my $VERSTR = '3.2.4';
+---
+> my $VERSTR = '3.2.5';
+61a64,87
+> # 3.2.5 Modified sub print_board_results for pair game where a certain
+> # director assigned scores of AVE+ and NP.  How can that be?  The
+> # director has confused scores with matchpts, I think.  However, I think
+> # an EDMOV cmnd was also used which created an extra nonsense score
+> # array for a non-existent pairing.  This screwed things royally.
+> # Also added more ERR_EXIT codes.
+> # A review of a thousand or so old gamefiles uncovered severall oddball
+> # cases.  Here's the list.
+> # Initialize the @mp array with zeroes for a "NO MASTERPOINT" game.
+> # (What's the point?)
+> # Add existence check for $club and $clubnum, $director.
+> # Add verify existence of at two sections before checking cararef[0][0].
+> # Add existence check for 'score_adjustment'.
+> # Add existence check for 'overall_rank_low' for Overall_flag.
+> # Ignore NSpair and EWpair > highest_pairnum.  (huh?)
+> # Added printing of both NSscore AS WELL AS EWscore in case where they
+> # are not complementary.  See first sentence above.
+> # Format change for odd case with missing scores where Pct =0 for
+> # everyone - another artifact of the manually scored game.
+> # Handle odd case where strat B player has only rank[0] array, and
+> # NOT rank[1] array.  Go figger.
+> # Add existence check for each element of @mp array in print routine.
+> # Whew!
+> #
+158c184
+< 	exit ($EXIT_FILE_ERR);
+---
+> 	exit ($EXIT_FILE_DNE_OR_ZEROLEN_ERR);
+212c238
+< 		exit ($EXIT_FILE_ERR);
+---
+> 		exit ($EXIT_ERR_NOT_GAME_FILE);
+217a244,245
+> @mp = 0,0,0 ; # Initialize for case of NO MASTERPOINT game
+> 
+227a256
+> 	if (exists $gm->{'event'}[$e]{'club'}) { # when rating = "Sectional" & rating_id = 5;
+229c258,265
+< 	$club_num     = $gm->{'event'}[$e]{'club_num'} ;
+---
+> 	} else {
+> 		$club       = ' ';
+> 	}
+> 	if (exists $gm->{'event'}[$e]{'club_num'}) {# when rating = "Sectional" & rating_id = 5;
+> 		$club_num   = $gm->{'event'}[$e]{'club_num'};
+> 	} else {
+> 		$club_num   = '0';
+> 	}
+235a272
+> 	if (exists $gm->{'event'}[$e]{'director'}) {# when rating = "Sectional" & rating_id = 5;
+236a274,276
+> 	} else {
+> 		$director   = ' ';
+> 	}
+243a284
+> 	if (scalar(@sections) > 1) { #if more than 1 section, determine combining and ranking
+245c286,289
+< 	$ranking_together  = scalar @$combined_sectsaref > 1 ; # flag indicating we are combining AND ranking more than 1 section
+---
+> 		$ranking_together  = scalar @{$combined_sectsaref} > 1 ; # flag indicating we are combining AND ranking more than 1 section
+> 	} else {
+> 		$ranking_together  = 0;
+> 	}
+349c393
+<   				warn "Unable to open/write: $ofname"; exit($EXIT_FILE_ERR)
+---
+>   				warn "Unable to open/write: $ofname"; exit($EXIT_OUTFILE_ERR)
+359c403
+<   			warn "Unable to open/write: $ofname"; exit($EXIT_FILE_ERR);
+---
+>   			warn "Unable to open/write: $ofname"; exit($EXIT_OUTFILE_ERR);
+520c564
+< 				$adjusted += $pairhash{$pr}{'score_adjustment'} ;
+---
+> 				$adjusted += $pairhash{$pr}{'score_adjustment'} if $pairhash{$pr}{'score_adjustment'} < 0;
+600c644,646
+< 			$Overall_flag++ if $pairhash{$pair_id}{'rank'}[0]{'overall_rank_low'} > 0 ; #check only A strat ([0]) since it's always there
+---
+> 			$Overall_flag++ if exists $pairhash{$pair_id}{'rank'}[0]{'overall_rank_low'} and
+> 																$pairhash{$pair_id}{'rank'}[0]{'overall_rank_low'} > 0 ; 
+> 			#check only A strat ([0]) since it's always there
+625a672,673
+> 	my $highest_team_or_pairnum = $isbam ?  $schash{'highest_teamnum'} : $schash{'highest_pairnum'}; 
+> 	# my $highest_pairnum = $schash{'highest_pairnum'}; 
+638c686
+< 			for (my $i=0; $i<=$times_played; $i++) { # $i indexes the boards THIS section; if combining, results 
+---
+> 			for (my $i=0; $i<=$times_played; $i++) { # $i indexes the results from this board THIS section; if combining, results 
+641a690
+> 				next if $NSscore =~ /unknown/i ; # Bob P situation
+643a693
+> 				next if $NSpair > $highest_team_or_pairnum ; # snafus happen
+653a704
+> 				next if $EWpair > $highest_team_or_pairnum ; # snafus happen
+689c740
+< 					if ( $EWscore =~ /Av/i ) { # Ave, Ave+, Ave-
+---
+> 					if ( $EWscore =~ /Av/i)  { # Ave, Ave+, Ave- 
+690a742,743
+> 					} elsif ($EWscore =~ /not played/i) {# NP?? (how can NS have a score, but EW have NP?  Ask Bob
+> 						$line{$Sctn_NSpair} .= sprintf "  %-4s ", "NP?";
+695d747
+< #					$line{$Sctn_NSpair} = '    PASS     ';
+713c765,766
+< 				} elsif ( $NSscore > 0 ) { # print only the positive score, either EW or NS, not both
+---
+> 				} elsif ( $NSscore == -$EWscore ) { # print only the positive score, either EW or NS, not both
+> 				 	if ( $NSscore > 0 ) { # print only the positive score, either EW or NS, not both
+715c768
+< 				} elsif ($EWscore > 0 ) {
+---
+> 					} else {
+716a770
+> 					}
+718a773,774
+> 				} elsif ($NSscore != -$EWscore ) { # diff scores for NS and EW?  it happens.
+> 					$line{$Sctn_NSpair} =   sprintf "%5d %5d  ", $NSscore, $EWscore ;
+783c839
+< 			$line = sprintf "DATE>%-19s|SANCTION>%-10s| %10s %5s|EVENT CODE>%04u\n", $date, $sanction, $slash_date, $time, $event_code;
+---
+> 			$line = sprintf "DATE>%-19s|SANCTION>%-10s| %10s %5s|EVENT CODE>%04s\n", $date, $sanction, $slash_date, $time, $event_code;
+821c877
+< 		$spacefill = 26 - length $PAIRSINSTRATstring if not $Overall_flag ;
+---
+> 		$spacefill = 28 - length $PAIRSINSTRATstring if not $Overall_flag ;
+826c882
+< 		$line1 .= "\n" .  ' ' x 26 if $Overall_flag;
+---
+> 		$line1 .= "\n" .  ' ' x 26 if not $Overall_flag;
+927a984,993
+> 	# Inhibit Pct column for Indy game with manual scoring. Check for zero
+> 	# pct scores for all players of Indy game.
+> 	$pct=0;
+> 	foreach my $pair (1..$highest_pairnum) {
+> 		my $pair_id = "$pair" . "$d" ; # number + 'N' or 'E' (Mitchell) or '' (Howell)
+> 		if ( exists $pairhash{$pair_id} ) { ; # skip over missing pairs
+> 			$pct  += $pairhash{$pair_id}{'pct'};
+> 		}
+> 	}
+> 	if ($pct > 0) {
+931a998
+> 	}
+995a1063
+> 		next if $pct == 0 and $score_final == 0; # occasional dummy player entry created; ignore it
+1058a1127,1129
+> 			# handle odd case where strat B player has only rank[0] array, and
+> 			# NOT rank[1] array.  Go figger.
+> 			if (exists $pairhash{$pair_id}{'rank'}[1]) {
+1069a1141
+> 			} else { $srb = $sra; $orb = $ora; $qb = $qa } # guessing here
+1191c1263
+< 		$line .= sprintf " %6.2f", $pct ;
+---
+> 		$line .= sprintf " %6.2f", $pct if $pct > 0;
+1196c1268
+< 				$line .= sprintf "    %-4.2f", $pairhash{$pair_id}{'score_adjustment'} ;
+---
+> 				$line .= sprintf "   %5.2f", $pairhash{$pair_id}{'score_adjustment'} ;
+1246c1318
+< 				print RESULTS "$line2" ;
+---
+> 					print RESULTS "$line2" if (length $line2) > 1 ;
+1268c1340
+< 					print RESULTS "$line\n\n" ;
+---
+> 						print RESULTS "$line\n" ;

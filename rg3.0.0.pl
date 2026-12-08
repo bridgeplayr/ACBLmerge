@@ -1,0 +1,1592 @@
+#!/usr/bin/perl -w
+#
+# Create the LR results summary from an ACBLscor club event.  
+# Decode the scorefile via ACBLgamedecode::decode which creates a complicated struct "$gm".
+#
+# 	Multiple sections: this is a bit tricky.  The "event" array can have 1 or more entries.
+# 	If there is more than 1 event, then the "events" are separate (in that they are not
+# 	combined and ranked together) despite the fact that they might have played the same
+# 	boards.  If the sections are combined, rated the same, and ranked together, then each
+# 	section will have its own 3-dim entry in the array "combining_and_ranking", plus there
+# 	is only 1 "entry_id".  
+# E.g. mentorship games: 
+# "event_id" : 1,
+# "combining_and_ranking" : [ [ [ "A" , "B" ] ] ],
+#
+# Compare this to, e.g. a 2 section game: one open, one limited, where each section is
+# ranked separately.  The sections are treated as two separate 'events', and each has a
+# unique "event_id".  "event_id" : 1,
+# "combining_and_ranking" : [ [ [ "A" ] ] ],
+#       "movement_type" : "Mitchell",
+# "event_id" : 2,
+# "combining_and_ranking" : [ [ [ "B" ] ] ],
+#       "movement_type" : "Howell",
+#  Sometimes, the two separate sections are in the same event:
+#  "combining_and_ranking" : [ 
+#                             [ [ "A" ] ], 
+#                             [ [ "B" ] ] 
+#                            ],
+#
+# In the first multiple section event, the boards are expected to be the same so that the
+# two sections can be ranked together, and listed together in the board-recap table.  There
+# will be a header table for each section, with either a single list of players if Howell,
+# or separate NS and EW player list if Mitchell - but in any case, there will be a player
+# list and header for each section.  The distinction is important since we want 1 output
+# file if the sections are ranked together, but 2 files if the sections are NOT ranked
+# together.  If the sections are ranked together, there is an extra field in the header
+# labeled 'RANK WITH>', whose value is a list of other sections to be ranked with the
+# current section.  (So for a section B header, the 'RANK WITH>' is followed by the
+# character 'A'.)
+#
+
+use strict;
+use FindBin;
+use lib $FindBin::Bin;
+
+use Config;
+use JSON::PP;
+use ACBLgamedecode;
+
+# Exit codes
+my $EXIT_SUCCESS          =   0;
+my $EXIT_FILE_ERR         =  -2;
+my $EXIT_EVENT_NOT_KNOWN  =  -4;
+my $ERR_NOT_GAME_FILE    = -257;
+
+my $VERSTR = '3.0.0';
+# version history
+#
+# 3.0.0 Added home style pairs game; BAM; individual event;
+# 2.1.0 Added score adjustments; more format corrections 
+# 1.1.0 Added team handling; added handicapped pairs; corrected formatting 
+# in sub pair_results for tied results in 2 section game with overalls
+
+# 1.0.2 Reorganized event loop and sub print_board_results for combined 
+# ranking results.
+
+# 1.0.1 Added path name stripping of input file, and explicit path for
+# output file.
+# 			Changed format for board scores from " %-4u" to "%5d"
+
+# 1.0 initial release
+
+my ($scorefile, $ofname) ;
+
+if (scalar(@ARGV) == 0) {
+  (my $bname = $0) =~ s/.*[\\\/]//;
+
+  print <<'DONE';
+  
+  Missing parameter
+
+  Usage: $bname acblscore_file
+
+	acblscore_file : ACBLscore game filename.  Example: 150712.ACE
+
+	Produces a textual output file that is identical to the report that is
+	created by ACBLscore using the Reports->Recap/Press > Screen/File (LR),
+	option 8.  The output text file name(s) are derived from the input file
+	name.  For example, for an evening game from July 12th, 2015, the
+	input score file is 150712.ACE, and the results for section A are written
+	to file 150712EA.TXT in the same folder as the score file,
+	\\ACBLSCOR\\GAMEFILE.  (In the filename, E designates an Evening game, and
+	A designates results for section A.)  If there are more than one
+	section in the event, the program decides whether to combine the scores
+	into a combined score result in one file, named, for example,
+	150712EAB.TXT, or whether to create two separate results files, named,
+	for example, 150712EA.TXT plus 150712EB.TXT.  The decision is determined
+	by the director's game setup.
+
+DONE
+  print STDERR "$bname version $VERSTR\n";
+	exit ($EXIT_SUCCESS);
+
+}
+
+$scorefile = $ARGV[0]  ;
+
+if ( not -s $scorefile ) {
+	print STDERR "Invalid scorefile: $scorefile does not exist or is zero length";
+	exit ($EXIT_FILE_ERR);
+}
+
+my ($err, $gm) ;
+my @Flt ; # A, B, C normally
+my ($flt, $name1, $name2, $name3, $name4, $flt1pairs, $flt2pairs, $flt3pairs);
+my ($yyyy, $mm, $dd) ;
+
+my (@event_list, $emts, $smts, $mts, $rating, $Qual, $event, $event_name, $session_name, $car, 
+		@combined_sections, $section_letter, $director, @mpt_factor, $section, $sanction,
+		$event_code, @sections, $date, $club_num, $club, $slash_date, $time, $direction,
+		$movement_type, $maximum_score, $board_top, @strat, $Overall_flag, $unit, $icc, $handicapped,
+		@stratlim, $nstrats, $MP_LIMITS, $pigpttype, @mpcolors, $is_howell, $Score_column,
+		$highest_pairnum, @topkeyslist, $sctnptr, $pairptr, $pct, $eligible, $ranking_together, 
+		$event_type, $event_scoring, $rounds, $boards_per_round, $teamptr, $nteams, $header_length, 
+		$matchptr, $have_matches, $score_final, $adjusted, $ishomestyle, $isteams, $ispairs, $isbam,
+		$isindy, @mp, @pg, $reason, $sra, $srb, $src, $ora, $orb, $orc, $qa, $qb, $qc );
+
+  ($err, $gm) = ACBLgamedecode::decode($scorefile, undef, undef);
+
+  if ($err == -257) {
+    print STDERR "Not an ACBLscore game file: $scorefile\n";
+		exit ($EXIT_FILE_ERR);
+  } elsif ($err == -2 ) {
+    print STDERR "Error opening game file: $scorefile\n";
+		exit ($EXIT_FILE_ERR);
+  } 
+
+
+@event_list = (keys $gm->{'event'} ) ;
+
+$isteams = 0 ;
+$ishomestyle = 0;
+$ispairs = 0;
+$isbam = 0;
+$isindy = 0;
+foreach my $e ( @event_list ) { # event=0,1, ...
+	$event 				= $e ; # strange case where $e would not be a glovar
+	$date         = $gm->{'event'}[$event]{'date'} ;
+	$club         = $gm->{'event'}[$event]{'club'} ;
+	$club_num     = $gm->{'event'}[$event]{'club_num'} ;
+	$event_name   = $gm->{'event'}[$event]{'event_name'} ;
+	$session_name = $gm->{'event'}[$event]{'session_name'} ;
+	$car          = $gm->{'event'}[$event]{'combining_and_ranking'} ;
+	$nstrats      = $gm->{'event'}[$event]{'nstrats'} ;
+	$rating       = $gm->{'event'}[$event]{'rating'} ;
+	$director     = $gm->{'event'}[$event]{'director'} ;
+	$sanction     = $gm->{'event'}[$event]{'sanction'} ;
+	$event_code   = $gm->{'event'}[$event]{'event_code'} ;
+	$event_type   = $gm->{'event'}[$event]{'event_type'} ;
+	$handicapped  = $gm->{'event'}[$event]{'handicap_type'} ;
+	$emts         = $gm->{'event'}[$event]{'modification_timestamp'} ;
+
+	@sections          = keys $gm->{'event'}[$event]{'section'} ; # list of all sections in this event
+	@combined_sections = @{$car->[0][0]} ; # list of combined sections
+	$ranking_together = (scalar @{$car->[0][0]} > 1) ; # flag indicating we are combining AND ranking more than 1 section
+
+	$Qual = ($rating =~ /NAP/ or $rating =~ /GNT Club/ ) ; # either true or false
+	$Qual = 0 if $gm->{'event'}[$event]{'strat'}[0]{'max_mp'}>0 and 
+	              $gm->{'event'}[$event]{'strat'}[0]{'max_mp'} < 300 ; # no qual if limited game
+
+	# Initialize Overall_flag=0 for the event, but not each section.  If Overalls are shown
+	# for any section in the event, then all sections must show it.  Dumb.  So initialize for
+	# the event, but don't reset the flag for each section.
+	$Overall_flag = 0; 
+
+	$unit   = ($rating =~ /Unit Championship/ or $rating =~ /Unit Charity/) ; # either true or false
+	$rating =~ s/NAP Club Level/North American Pairs - Club/ ; # Picky picky
+	$rating =~ s/ACBL Wide Instant Matchpoints/ACBL Wide instant matchpoint / ; # Picky picky
+	$rating =~ s/ACBL Wide Charity/ACBL wide Charity / ; # Picky picky
+	$rating =~ s/Inter-Club Championship/Inter Club Championship/ ; # Picky picky
+	$icc    = ($rating =~ /Inter Club Championship/) ; # for header
+	$rating =~ s/GNT Club Level/Grand National Teams - Club/ ; # Picky picky
+	$rating =~ s/GNT Fund Raiser/GNT Fund raiser/ ; # Picky picky
+	$rating =~ s/Club Appreciation Team/Club Appreciation Team game/ ; # Picky picky
+	$rating =~ s/Club Appreciation Game/Club Appreciation game/ ; # Picky picky
+	$rating =~ s/Club Appreciation$/Club Appreciation game/ ; # Picky picky
+	$rating =~ s/Unit Charity Game/Unit Charity/ ; # Picky picky
+	# teams only
+	$rating =~ s/Club Membership/Club ACBL Membership/ ; # Picky picky
+
+	# initialize MP_LIMITS with strat A limit, then append the rest
+	$MP_LIMITS = $gm->{'event'}[$event]{'strat'}[0]{'max_mp'} == 0 ? 'None' :
+								$gm->{'event'}[$event]{'strat'}[0]{'max_mp'} ; 
+
+	# traverse the strat struct to create the string following 'MP LIMITS>' plus 
+	# create array @mpcolors containing the pigmented point type(s)
+	foreach my $st (0..$nstrats-1) {
+		$strat[$st]      = $gm->{'event'}[$event]{'strat'}[$st] if defined $gm->{'event'}[$event]{'strat'}[$st];
+
+		$stratlim[$st]   = $strat[$st]->{'max_mp'} == '0'   ? 'None' : $strat[$st]->{'max_mp'} ;
+		$stratlim[$st]   = $strat[$st]->{'max_mp'} == '301' ? 'NLM'  : $strat[$st]->{'max_mp'} ; # subst NLM for '301'
+		$Flt[$st+1]      = $strat[$st]->{'letter'} ;
+		$MP_LIMITS      .= '/' . "$stratlim[$st]" if $st > 0 ;
+		$mpt_factor[$st] = $strat[$st]->{'mpt_factor'} ; 
+		#
+
+		# should create double array for mpcolors, one level for the strat, the inner level for the color;
+		# but each strat is expected to have the same color breakdown, so no need for that extra level - but wait!
+		# an inst mtchpt game offers gold - but only for section award in top strat.  So don't search 'overall' for colors,
+		# instead, search 'section'!
+		foreach $pigpttype ( keys $strat[$st]->{'pigmentation_breakdown'}{'section'} ) { # 0, 1, 2 if inst matchpt
+			$mpcolors[$pigpttype] = $strat[$st]->{'pigmentation_breakdown'}{'section'}[$pigpttype]{'type'};
+			# mpcolors[0] = 'R' or 'G'
+			# mpcolors[1] = 'B' or 'R' and mpcolors[2] = 'B'
+		}	
+	}
+	# if Club Masterpoint, or Club Championship, append the mpt_factor for each strat (100%, 80%, 70% Open)
+	if ( $rating =~ m/^Club Ma/i or $rating =~ m/^Club Ch/i or $rating =~ m/Inter Club/i ) {
+		if ($nstrats == 1 ) {
+			if ( $mpt_factor[0] == 1 ) {
+				$rating .= ' (Open)' ; # 1 section unlimited game
+			} else {
+				$rating .= sprintf " (%u%% Open)", 100*$mpt_factor[0] ; # 1 sect limited game
+			}
+		} elsif ($nstrats == 2 ) {
+			$rating .= sprintf " (%u%%, %u%% Open)", 100*$mpt_factor[0], 100*$mpt_factor[1] ;
+		} elsif ($nstrats == 3 ) {
+			$rating .= sprintf " (%u%%, %u%%, %u%% Open)", 100*$mpt_factor[0], 100*$mpt_factor[1], 100*$mpt_factor[2] ;
+		}
+		$rating .= sprintf ", CLUB>%s", $club_num if ( $rating =~ m/Inter / ) ;
+	} elsif ( $rating =~ m/STAC/ ) {
+		$rating = sprintf "%s, CLUB>%s", $rating, $club_num ;
+	}
+
+		$event_scoring = $gm->{'event'}[$event]{'event_scoring'} ;
+		$event_scoring =~ s/Victory Points/VICTORY POINT/ ; # picky picky
+		$event_scoring =~ s/Win\/Loss/WIN-LOSS/ ; # picky picky
+
+	my $OfileIsOpen = 0 ; # clumsy way to decide whether an fopen has occurred.
+	# 'section' is a hash 'A', 'B', ...  , but if more than section in this event, check if car;
+	# if not car, then open a new file for each section.
+	# This huge struct contains the 'entry' (players) and 'board' (boards) structs
+	foreach my $s ( @sections) { # $s = A, B ...
+		$section = $s ;
+		$sctnptr = $gm->{'event'}[$event]{'section'}{$section};
+		$pairptr = $gm->{'event'}[$event]{'section'}{$section}{'entry'};
+
+		# build the output filename based on the scorefile name - e.g. 150703.ACM produces 150703MA.txt (Morning Section A)
+		# 150501.ACE produces 150501EAB.TXT (Evening Sections A&B combined and ranked together)
+		# 150118.ACA produces 150118AA.TXT & 150118AB.TXT (Afternoon Sections A&B combined but ranked separately)
+		if ( $ranking_together ) { # don't reopen the file
+			$scorefile =~ s/.*[\\\/]//;  # strip off the path, if provided
+			$ofname = '\\ACBLSCOR\\GAMEFILE\\' . $scorefile ;
+			$ofname =~ s/\.AC//i ;
+			$ofname .= join '',@{$car->[0][0]} ;
+			$ofname .= '.TXT' ;
+			$ofname = uc $ofname ;
+			if ( not $OfileIsOpen ) {
+				if (! open(RESULTS, '>', $ofname)) {
+  				print STDERR "Unable to open/write: $ofname\n"; exit($EXIT_FILE_ERR)
+				}  
+				$OfileIsOpen++ ;
+			}
+		} else { # not ranking together; open a new file for each section
+			$ofname = '\\ACBLSCOR\\GAMEFILE\\' . $scorefile ;
+			$ofname =~ s/\.AC//i ;
+			$ofname .= "$section" ;
+			$ofname .= '.TXT' ;
+			$ofname = uc $ofname ;
+
+			if (! open(RESULTS, '>', $ofname)) {
+  			print STDERR "Unable to open/write: $ofname\n"; exit($EXIT_FILE_ERR);
+			}  
+		}	
+		
+		$rounds          = $sctnptr->{'rounds'};
+		$section_letter  = $sctnptr->{'letter'};
+		$maximum_score   = $sctnptr->{'maximum_score'};
+		$smts          	 = $sctnptr->{'modification_timestamp'} ;
+
+		my $etime        = substr($emts,11,5); # event mod time
+		my $edayhrplusmin   = ((substr $emts,8,2)*60*24)+(substr($emts,11,2)*60)+substr($emts,14,2); # calculate mins
+		my $stime        = substr($smts,11,5); # section mod time
+		my $sdayhrplusmin   = ((substr $smts,8,2)*60*24)+(substr($smts,11,2)*60)+substr($smts,14,2);
+#		print "emts $emts, edayhrplus=$edayhrplusmin\n";
+#		print "smts $smts, sdayhrplus=$sdayhrplusmin\n";
+		# later (larger) gets printed.  maybe.
+		if ( $edayhrplusmin > $sdayhrplusmin ) {
+			$mts           = $emts ;
+			$time          = $etime ;
+		} else {
+			$mts           = $smts ;
+			$time          = $stime ;
+		}
+
+		$time            = substr($mts,11,5);
+		($yyyy,$mm,$dd)  = split('-',substr($mts,0,10));
+		$slash_date      = join('/',$mm,$dd,$yyyy);
+
+		if ( $event_type eq 'Pairs' ) {
+			$ispairs         = 1 ;
+			$isteams         = 0 ;
+			$ishomestyle     = 0 ;
+			$isbam           = 0 ;
+			$isindy          = 0 ;
+			$movement_type   = $sctnptr->{'movement_type'};
+			$highest_pairnum = $sctnptr->{'highest_pairnum'}; 
+			$is_howell       = $sctnptr->{'is_howell'};
+			$board_top       = $sctnptr->{'board_top'};
+
+			# Tricky to identify pair numbers, since if Howell, entries are numeric 1,2,3, ...
+			# whereas, if Mitchell, entries are alpha 10E, 10N, 1E, 1N, 2E, 2N, ...
+
+			# if there is a score adjustment, the header structure and all pair/team results must account for it
+			# There is no global flag to indicate it, so you must traverse all entries and search for a non-zero
+			# score_adjustment.
+			for my $pr ( keys $pairptr ) {
+				$adjusted += $pairptr->{$pr}{'score_adjustment'} ;
+			}
+
+			if ($is_howell) {
+				$direction = '' ;
+				&pair_header_table ($direction) ;
+				&pair_award ($direction) ;
+
+			} elsif ($movement_type =~ /Mitchell/i ) { # Mitchell
+				$direction = 'N-S' ;
+				&pair_header_table ($direction) ;
+				&pair_award ($direction) ;
+
+				$direction = 'E-W' ;
+				&pair_header_table ($direction) ;
+				&pair_award ($direction) ;
+			}
+			print RESULTS "\n" ; # blank line before printing board list
+
+			if ( $ranking_together ) {
+				&print_board_results ($section, @combined_sections) ;
+			} else {
+				my @single_section = ( $section ) ;
+				&print_board_results ($section, @single_section) ;
+			}
+
+		} elsif ( $event_type eq 'Teams' ) {
+			$ispairs         = 0 ;
+			$isteams         = 1 ;
+			$ishomestyle     = 0 ;
+			$isbam           = 0 ;
+			$isindy          = 0 ;
+			$nteams          = $sctnptr->{'nteams'};
+			$boards_per_round= $sctnptr->{'boards_per_round'};
+
+			$teamptr  = $gm->{'event'}[$event]{'section'}{$section}{'entry'};
+			$matchptr = $gm->{'event'}[$event]{'section'}{$section}{'matches'};
+			&team_header_table ;
+			&team_award ;
+			&team_recap ;
+		} elsif ( $event_type eq 'BAM' ) {
+			$ispairs         = 0 ;
+			$isteams         = 0 ;
+			$ishomestyle     = 0 ;
+			$isbam           = 1 ;
+			$isindy          = 0 ;
+			$nteams          = $sctnptr->{'nteams'};
+			$boards_per_round= $sctnptr->{'boards_per_round'};
+			$movement_type   = $sctnptr->{'movement_type'};
+			$is_howell       = $sctnptr->{'is_howell'};
+			$board_top       = $sctnptr->{'board_top'};
+
+			$highest_pairnum = $sctnptr->{'highest_teamnum'}; 
+
+			$teamptr  = $gm->{'event'}[$event]{'section'}{$section}{'entry'};
+			$direction = 'N-S' ;
+			&pair_header_table ($direction) ;
+
+			$direction = '' ; # now pretend it's a Howell
+			&pair_award ($direction) ;
+
+			print RESULTS "\n" ; # blank line before printing board list
+
+			if ( $ranking_together ) {
+				&print_board_results ($section, @combined_sections) ;
+			} else {
+				my @single_section = ( $section ) ;
+				&print_board_results ($section, @single_section) ;
+			}
+
+		} elsif ( $event_type eq 'Home Style Pairs' ) {
+			$ispairs         = 0 ;
+			$isteams         = 0 ;
+			$ishomestyle     = 1 ; # flag to bypass ranking, etc
+			$isbam           = 0 ;
+			$isindy          = 0 ;
+			$nteams          = 4 ; # we already know this value $sctnptr->{'nteams'};
+			$boards_per_round= $sctnptr->{'boards_per_round'};
+
+			$teamptr  = $gm->{'event'}[$event]{'section'}{$section}{'entry'};
+			if ( exists $gm->{'event'}[$event]{'section'}{$section}{'matches'} ) {
+				$matchptr = $gm->{'event'}[$event]{'section'}{$section}{'matches'};
+				$have_matches = 1 ;
+			} else {
+				$have_matches = 0 ;
+			}
+			&team_header_table ;
+			&team_award ;
+			&team_recap if $have_matches ;
+		} elsif ( $event_type eq 'Individual' ) {
+			$ispairs         = 0 ;
+			$isteams         = 0 ;
+			$ishomestyle     = 0 ;
+			$isbam           = 0 ;
+			$isindy          = 1 ;
+			$movement_type   = $sctnptr->{'movement_type'};
+			$highest_pairnum = $sctnptr->{'highest_pairnum'}; 
+			$is_howell       = $sctnptr->{'is_howell'};
+			$board_top       = $sctnptr->{'board_top'};
+			$boards_per_round= $sctnptr->{'boards_per_round'};
+
+			# if there is a score adjustment, the header structure and all pair/team results must account for it
+			# There is no global flag to indicate it, so you must traverse all entries and search for a non-zero
+			# score_adjustment.
+			for my $pr ( keys $pairptr ) {
+				$adjusted += $pairptr->{$pr}{'score_adjustment'} ;
+			}
+
+			if ($is_howell) {
+				$direction = '' ;
+				&pair_header_table ($direction) ;
+				&pair_award ($direction) ;
+			} elsif ($movement_type =~ /Mitchell/i ) { # Mitchell
+				$direction = 'N-S' ;
+				&pair_header_table ($direction) ;
+				&pair_award ($direction) ;
+
+				$direction = 'E-W' ;
+				&pair_header_table ($direction) ;
+				&pair_award ($direction) ;
+			}
+			if ( $ranking_together ) {
+				&print_board_results ($section, @combined_sections) ;
+			} else {
+				my @single_section = ( $section ) ;
+				&print_board_results ($section, @single_section) ;
+			}
+		} else {
+			warn "rg.pl not designed for $event_type events\n";
+			exit($EXIT_EVENT_NOT_KNOWN) ;
+		}
+	} # foreach $s section
+	close RESULTS unless $ranking_together ; # use a different file for each section in $gm->{'event'}[] array, unless ...
+} # foreach $e event
+
+exit($EXIT_SUCCESS);
+
+#########
+# assign flt1pairs, flt2pairs, flt3pairs for this direction and set Overall_flag
+sub count_pairs {
+	my $direction = $_[0] ; # NS or EW
+	my $d         = substr ($direction, 0, 1) ;
+
+	$flt1pairs = 0; $flt2pairs = 0; $flt3pairs = 0;
+	# Rather tricky to count strat A pairs if Mitchell, because there could be unequal # of pairs NS vs EW.
+	if ( $ranking_together ) { # ranked together
+		foreach my $s (@{$car->[0][0]}) {
+			my $sptr = $gm->{'event'}[$event]{'section'}{$s};
+			my $pptr = $gm->{'event'}[$event]{'section'}{$s}{'entry'};
+			my $thisectionhighest_pairnum = $isbam ? $sptr->{'highest_teamnum'} : $sptr->{'highest_pairnum'}; 
+
+			$flt1pairs += scalar ( keys $gm->{'event'}[$event]{'section'}{$s}{'entry'} );
+		
+			foreach my $pair (1..$thisectionhighest_pairnum) {
+				my $pair_id = $isbam ? "$pair" : "$pair" . "$d" ; # number + 'N' or 'E' (Mitchell) or '' (Howell)
+				next if ( not exists $pptr->{$pair_id} ) ; # skip over missing pairs
+				$flt = $pptr->{"$pair_id"}{'strat_num'}; # 1=A,2=B,3=C
+				$flt2pairs++ if $flt >= 2 ; 
+				$flt3pairs++ if $flt == 3 ; 
+				$Overall_flag++ if $pptr->{"$pair_id"}{'rank'}[0]{'overall_rank_low'} > 0 ; #check only A strat ([0]) since it's always there
+			}
+		}
+		if (not $is_howell) { # do next only for Mitchell
+			$flt1pairs /= 2 ; # halve it (e.g. if 19 NS+EW pairs, halved is 9.5
+			$flt1pairs = sprintf "%.0f", $flt1pairs+0.1 ; # then round to next higher int - 10
+		}
+	} else { # may be > 1 section, but not ranked together,
+	# So if Mitchell, count pairs in each section and direction separately.
+	# If unequal NS and EW pairs, the number of A strat players is the greater of the NS or EW.  
+	# Just count 'em all, and divide by two, round up,
+	# E.g. 10NS + 9EW = 10 strat A (flight 1) pairs in each dir
+
+		$flt1pairs = scalar ( keys $gm->{'event'}[$event]{'section'}{$section}{'entry'} );
+		if (not $is_howell and not $isbam ) { # do next only for Mitchell
+			$flt1pairs /= 2 ; # halve it (e.g. if 19 NS+EW pairs, halved is 9.5
+			$flt1pairs = sprintf "%.0f", $flt1pairs+0.1 ; # then round to next higher int - 10
+		}
+
+		$highest_pairnum = $isbam ? $sctnptr->{'highest_teamnum'} : $sctnptr->{'highest_pairnum'}; 
+		foreach my $pair (1..$highest_pairnum) {
+			my $pair_id = $isbam ? "$pair" : "$pair" . "$d" ; # number + 'N' or 'E' (Mitchell) or '' (Howell)
+			next if ( not exists $pairptr->{$pair_id} ) ; # skip over missing pairs
+			$flt = $pairptr->{$pair_id}{'strat_num'}; # 1=A,2=B,3=C
+			$flt2pairs++ if $flt >= 2 ; 
+			$flt3pairs++ if $flt == 3 ; 
+			$Overall_flag++ if $pairptr->{$pair_id}{'rank'}[0]{'overall_rank_low'} > 0 ; #check only A strat ([0]) since it's always there
+#			print "searching for entry for pair $pair_id\n";
+		}
+	}
+#	print "section $section $direction flt1pairs=$flt1pairs flt2pairs=$flt2pairs flt3pairs=$flt3pairs\n" ;
+}
+
+##############
+# print the board results for this section, but include the results from the other sections if combining
+sub print_board_results {
+	# show the results of boards played in THIS section, combined with sections in @section_list
+	my $current_section = shift ; # remove first argument, the section letter
+	my @section_list    = (@_) ;  # what remains is the list of sections to combine
+	my @boardlist ;
+
+	my %line ; # hash of lines whose keys are Sctn_NSpair, with section letter prepended if combining
+
+	my $currsptr = $gm->{'event'}[$event]{'section'}{$current_section};
+
+	my @tmpbdlist = ( sort numerically keys $currsptr->{'board'} ) ; # get the boards for current section 
+	foreach my $b ( @tmpbdlist ) {
+		push @boardlist,  $b if exists $currsptr->{'board'}{$b}[0][0] ; # weed out boards with no results
+	}
+
+	my $sptr = $gm->{'event'}[$event]{'section'}{$current_section}; # initialize $sptr, $pptr
+	my $pptr = $gm->{'event'}[$event]{'section'}{$current_section}{'entry'};
+	foreach my $bd ( sort numerically @boardlist ) {
+#		$bd += 256 if not exists $sptr->{'board'}{$bd} ;   # can't find a board?  trying adding 256.  ugh.
+		foreach my $s ( @section_list ) { # if ranking_together, @section_list contains a list of all sections to be ranked together
+			$sptr = $gm->{'event'}[$event]{'section'}{$s}; # redefine these ptrs 
+			$pptr = $gm->{'event'}[$event]{'section'}{$s}{'entry'};
+			next if not exists $sptr->{'board'}{$bd}[0][0] ; # no board results in section $s
+			next if not exists $sptr->{'board'}{$bd} ;   # skip if board not played in section $s
+
+			my @board_n_results_array = @{$sptr->{'board'}{$bd}} ;
+			my $times_played = $#board_n_results_array ; # highest array index
+			for (my $i=0; $i<=$times_played; $i++) { # $i indexes the boards THIS section; if combining, results 
+																						 	 # from all pairs in all sections are included in $line, indexed by Sctn_NSpair_id 
+				my $NSscore        = $sptr->{'board'}{$bd}[$i][3] ;
+				next if $NSscore =~ /not played/i ; # why print if not played?
+				# gotta append 'N' to NS pairs and 'E' to EW pairs if Mitchell.  No need if Howell.
+				my $NSpair         = $sptr->{'board'}{$bd}[$i][2] ;
+				my $Sctn_NSpair    = $ranking_together ? "$s" . "$NSpair" : "$NSpair" ; # prepend section letter if ranking together
+				my $NSpair_id      = $isbam ? "$NSpair" : "$NSpair" . ($movement_type =~ /mitchell/i ? 'N' : '' );
+				my $NSmtchp        = $sptr->{'board'}{$bd}[$i][4] ;
+				my $EWpair         = $sptr->{'board'}{$bd}[$i][5] ;
+				my $Sctn_EWpair    = $ranking_together ? "$s" . "$EWpair" : "$EWpair" ; # prepend section letter if ranking together
+				my $EWpair_id      = $isbam ? "$EWpair" : "$EWpair" . ($movement_type =~ /mitchell/i ? 'E' : '' );
+				my $EWscore        = $sptr->{'board'}{$bd}[$i][6] ;
+				my $EWmtchp        = $isbam ? 'x.xx' : $sptr->{'board'}{$bd}[$i][7] ; # EWmtchpts is nonsense for BAM
+				my $NSlastnames    = $pptr->{$NSpair_id}{'player'}[0]{'lname'} . '-' . ($isindy ? '' :
+									  			   	$pptr->{$NSpair_id}{'player'}[1]{'lname'}) ;
+				my $EWlastnames    = $isbam ? 
+                             $pptr->{$EWpair_id}{'player'}[2]{'lname'} . '-' . 
+									  			   	$pptr->{$EWpair_id}{'player'}[3]{'lname'} 
+															:
+                             $pptr->{$EWpair_id}{'player'}[0]{'lname'} . '-' . ($isindy ? '' :
+									  			   	$pptr->{$EWpair_id}{'player'}[1]{'lname'});
+
+				if ( $NSscore =~ /Av/i or $EWscore =~ /Av/i ) { # Ave, Ave+, Ave-
+					# some special cases: 
+          #   SCORES      MATCHPOINTS   NAMES
+          #  N-S   E-W    N-S    E-W
+          #  -130  AVE+   1.43   4.80 1-Aronoff-Barker vs 9-McKenzie-Allen  INCORRECT
+          # -130   AVE+   1.43   4.80 1-Aronoff-Barker vs 9-McKenzie-Allen  CORRECT
+          #  AVE+  130    4.80   6.57 7-Fell-Ong vs 10-Garvin-Neyhart
+					#  AVE   AVE+   4.00   4.80 11-Schriner-Woodward vs 8-Smith-Smith 
+					#        100F   6.00   8.40 5-Burdick-Holzapfel vs 3-Boal-Aronoff
+  				#		140F        7.20   7.20 6-Farmer-Farmer vs 5-Remily-Remily
+  				#		400F        8.40   6.00 7-Neyhart-Johnson vs 7-Blascow-Rowe
+					#  6, 4, 7, 'Late Play', 0, 3, 'Late Play', 0
+					if ( $NSscore =~ /Av/i ) { # Ave, Ave+, Ave-
+						$line{$Sctn_NSpair} = sprintf "  %-4s", uc $NSscore ;
+					} else { # must be numeric
+						$line{$Sctn_NSpair} = sprintf "%5d ", $NSscore ;
+					}
+					if ( $EWscore =~ /Av/i ) { # Ave, Ave+, Ave-
+						$line{$Sctn_NSpair} .= sprintf "  %-4s ", uc $EWscore ;
+					} else { # must be numeric
+						$line{$Sctn_NSpair} .= sprintf "%5d  ", $EWscore ;
+					}
+				} elsif ( $NSscore =~ /late play/i ) { # late play = no play 
+#					$line{$Sctn_NSpair} = '    PASS     ';
+					next ;
+				} elsif ( $NSscore =~ /F/ ) { # fouled board score - mtchpts awarded from a limited sample, or assigned
+					my $NSscorewoF = $NSscore;
+					$NSscorewoF =~ s/F// ;
+					my $EWscorewoF = $EWscore;
+					$EWscorewoF =~ s/F// ;
+					if ( $NSscorewoF > 0 ) {
+						$line{$Sctn_NSpair} = sprintf "%5dF       ", $NSscorewoF ;
+					} elsif ($EWscorewoF > 0 ) {
+						$line{$Sctn_NSpair} = sprintf "      %5dF ", $EWscorewoF ;
+					}
+				} elsif ( $NSscore > 0 ) { # print only the positive score, either EW or NS, not both
+					$line{$Sctn_NSpair} = sprintf "%5d        ", $NSscore ;
+				} elsif ($EWscore > 0 ) {
+					$line{$Sctn_NSpair} = sprintf "      %5d  ", $EWscore ;
+				} elsif ($NSscore == 0) { #pass
+					$line{$Sctn_NSpair} = sprintf "    PASS     ";
+				}
+				$line{$Sctn_NSpair} .= sprintf "%6.2f %6.2f %s-%s vs %s-%s\n", $NSmtchp, $EWmtchp, $Sctn_NSpair, $NSlastnames, $Sctn_EWpair,
+																																				$EWlastnames if $ispairs || $isindy ;
+				$line{$Sctn_NSpair} .= sprintf "%6.2f %6s %s-%s vs %s-%s\n", $NSmtchp, $EWmtchp, $Sctn_NSpair, $NSlastnames, $Sctn_EWpair,
+																																				$EWlastnames if $isbam;
+			}
+		}
+		print RESULTS "\n";
+		$bd = $bd - 256 if $bd > 256; # ugh
+		print RESULTS " RESULTS OF BOARD $bd\n\n";
+		print RESULTS "   SCORES      MATCHPOINTS   NAMES\n";
+		print RESULTS "  N-S   E-W    N-S    E-W\n";
+		if ( $ranking_together ) { # keys are alpha if ranking together, e.g. A8 vs A8
+			foreach my $nspr ( sort alpha keys %line ) {
+				print RESULTS $line{$nspr} ;
+			}
+		} else { # 8 vs 8
+			foreach my $nspr ( sort numerically keys %line ) {
+				print RESULTS $line{$nspr} ;
+			}
+		}
+		print RESULTS '----------------------------------------------------------------------';
+		print RESULTS "\n" unless $bd == $boardlist[-1] ; # omit cr if last board
+		%line = (); # initialize
+	}
+}
+
+sub numerically { $a <=> $b };
+
+sub alpha { $a cmp $b };
+
+sub center { # return a centered string from a string plus field width
+             # exactly 2 arguments are required
+	my $istring = $_[0] ;
+	my $fw      = $_[1] ;
+	my ($ostring, $leadingspaces, $trailingspaces) ;
+	if ( length $istring > $fw ) {
+		$ostring = substr ($istring, 0, $fw) ; # if input string is longer than fw, truncate
+	} else { # if # leading spaces ne # trailing spaces, put extra space in trailing
+		$leadingspaces = sprintf "%.0f", (($fw - length $istring)/2) - 0.1 ;
+		$trailingspaces= ($fw - $leadingspaces - length $istring) ;
+		$ostring = (' ' x $leadingspaces) . "$istring" . (' ' x $trailingspaces) ;
+	}
+	return $ostring ;
+}
+
+sub pair_header_table {
+	my $direction = $_[0] ;
+	my $d         = substr ($direction, 0, 1) ;
+	my $line ; # string
+	my $other_section = '';
+
+	$line = sprintf "\nEVENT>%-25s|SESSION>%-13s|SECTION> %s", $event_name, $session_name, $section_letter ;
+	$line .= (sprintf " %3s", $direction) if $direction =~ m/\w-\w/ and !$isbam ;
+	$line .= "\n" ;
+	print RESULTS "$line" ;
+	print RESULTS "------------------------,------ ------------,-------- --------------------------\n";
+	if ( $rating =~ m/STAC/ ) {
+		if ( $event_code ne '' ) {
+			$line = sprintf "DATE>%-19s|SANCTION>%-10s| %10s %5s|EVENT CODE>%04u\n", $date, $sanction, $slash_date, $time, $event_code;
+		} else {
+			$line = sprintf "DATE>%-19s|SANCTION>%-10s| %10s %5s\n", $date, $sanction, $slash_date, $time;
+		}
+	} elsif ( ($unit or $icc or $rating =~ m/ACBL wide Charity/) and $sanction ne '' ) {
+		$line = sprintf "DATE>%-19s|SANCTION>%-10s| %10s %5s\n", $date, $sanction, $slash_date, $time;
+	} else {
+		$line = sprintf "DATE>%-19s|CLUB NO.>%-10u| %10s %5s\n", $date, $club_num, $slash_date, $time;
+	}
+	print RESULTS "$line" ;
+	print RESULTS "---------------------,-- ------------------- -------------,---------------------\n";
+	if ( not $ranking_together ) {
+		$line = sprintf "DIR> %-16s|RATING>%-29s|MOVEMENT>%s\n", $director, $rating, 
+				$movement_type eq 'Howell' ? 'ONE WINNER' : 
+				   $movement_type eq 'Mitchell' ? $isbam ? 'B-A-M' : uc $movement_type : uc $movement_type;
+	} else { # if more than 1 section, replace MOVEMENT> with RANK WITH>
+		if ($section_letter eq $sections[0]) {
+			$other_section = $sections[1] ;
+		} elsif ($section_letter eq $sections[1]) {
+			$other_section = $sections[0] ;
+		} else {
+			$other_section = '?' ; # hope we never get a 3-section game ...
+		}
+		$line = sprintf "DIR> %-16s|RATING>%-29s|RANK WITH>%s\n", $director, $rating, $other_section;
+	}
+	print RESULTS "$line" ;
+	print RESULTS "------------,-------- ,-------------------------,--------- ---------------------\n";
+	$line = sprintf "AVE>%7.1f |TOP> %3u |MP LIMITS>%-15s|CLUB>%-25s\n", $maximum_score/2, $board_top,   $MP_LIMITS, $club;
+	print RESULTS "$line" ;
+	print RESULTS "------------ --------- ------------------------- -------------------------------\n";
+
+	&count_pairs ($direction) ;
+	my ($PAIRSINSTRATstring, $spacefill, $line1, $line2, $line3, $line4) ; 
+	# omit 'A=' if only 1 strat 
+	if ($isindy) {
+		$PAIRSINSTRATstring  = $nstrats   > 1 ? "PLAYERS IN STRAT $Flt[1]=$flt1pairs" : sprintf "PLAYERS> %2d", $flt1pairs; 
+		$PAIRSINSTRATstring .= $nstrats   > 1 ?                 "/$Flt[2]=$flt2pairs" : '';
+		$PAIRSINSTRATstring .= $nstrats   > 2 ?                 "/$Flt[3]=$flt3pairs" : '';
+		$spacefill = 26 - length $PAIRSINSTRATstring ;
+		$PAIRSINSTRATstring .= ' ' x $spacefill ;
+
+		# print the part we worked so hard to form, then append the remainder of this line, and create the next 3 lines
+		$line1 = sprintf "%s", $PAIRSINSTRATstring ; # plus space padding
+		$line2 =         '--------------------------';
+		$line3 =         'No Name                   ';
+		$line4 =         '--------------------------';
+	} else { # not indy
+		$PAIRSINSTRATstring  = $nstrats   > 1 ? "PAIRS IN STRAT $Flt[1]=$flt1pairs" : sprintf "PAIRS> %2d", $flt1pairs if $ispairs; 
+		$PAIRSINSTRATstring  = $nstrats   > 1 ? "TEAMS IN STRAT $Flt[1]=$flt1pairs" : sprintf "TEAMS> %2d", $flt1pairs if $isbam; 
+		$PAIRSINSTRATstring .= $nstrats   > 1 ?               "/$Flt[2]=$flt2pairs" : '';
+		$PAIRSINSTRATstring .= $nstrats   > 2 ?               "/$Flt[3]=$flt3pairs" : '';
+		$spacefill = 49 - length $PAIRSINSTRATstring ;
+		$PAIRSINSTRATstring .= ' ' x $spacefill ;
+
+		# print the part we worked so hard to form, then append the remainder of this line, and create the next 3 lines
+		$line1 = sprintf "%s", $PAIRSINSTRATstring ; # plus space padding
+		$line2 =         '-------------------------------------------------';
+		$line3 =         'No Name                   Name                   ';
+		$line4 =         '-------------------------------------------------';
+	}
+	# Flt ?
+	if ( $nstrats > 1 ) { # specify the flight only if there's > 1
+		$line1 .=         ',---' ;
+		$line2 .=         '|   ' ;
+		$line3 .=         '|Flt' ;
+		$line4 .=         ' ---' ;
+	}
+	# Qualifiers ?
+	if ( $Qual ) {
+		if ( $nstrats == 1 ) {
+			$line1 .=         ',----' ;
+			$line2 .=         '|    ' ;
+			$line3 .=         '|Qual' ;
+			$line4 .=         ' ----' ;
+		}
+		if ( $nstrats == 2 ) {
+			$line1 .=         ',--------';
+			$line2 .=         '|Qualify ' ;
+			$line3 .= sprintf "| %-2s  %-2s ", $Flt[1], $Flt[2] ;
+			$line4 .=         ' --------' ;
+		}
+		if ( $nstrats == 3 ) {
+			$line1 .=         ',------------' ;
+			$line2 .=         '| Qualifiers ' ;
+			$line3 .= sprintf "| %s   %s   %s  ", $Flt[1], $Flt[2], $Flt[3] ;
+			$line4 .=         ' ------------' ;
+		}
+	}
+	# Overall ranking ?
+	if ( $Overall_flag ) {
+		if ( $nstrats == 1 ) {
+			$line1 .=         ',------' ;
+			$line2 .=         "| O'all" ;
+			$line3 .=         '|  Rank' ;
+			$line4 .=         ' ------' ;
+		}
+		if ( $nstrats == 2 ) {
+			$line1 .=         ',-----------';
+			$line2 .=         '|  Overall  ' ;
+			$line3 .= sprintf "|Rnk-%s|Rnk-%s", $Flt[1], $Flt[2] ;
+			$line4 .=         ' ----- -----' ;
+		}
+		if ( $nstrats == 3 ) {
+			$line1 .=         ',-----------------' ;
+			$line2 .=         '|      Overall    ' ;
+			$line3 .= sprintf "|Rnk-%s|Rnk-%s|Rnk-%s", $Flt[1], $Flt[2], $Flt[3] ;
+			$line4 .=         ' ----- ----- -----' ;
+		}
+	}
+	# Section ranking
+	# Note the column of the 'S' in 'Score'.  This is where the 'Totals' value goes. (%7.2f)
+	if ($nstrats == 1 ) {
+		$line1 .= ',------------' ;
+		$line2 .= '|   Section  ' ;
+		if ( $handicapped ) {
+			$line3 .= '| Rank| Total' ;
+		} else {
+			$line3 .= '| Rank|Score ' ;
+		}
+		$line4 .= ' ----- ------' ;
+		$Score_column = (length $line4) ;
+		# extra columns if handicapped
+		if ( $handicapped ) {
+			$line1 .= ',-------,-------------' ;
+			$line2 .= '|Handi- |   Section   ' ;
+			$line3 .= '|  cap  |  Rank|Score ' ;
+			$line4 .= ' ------- ------ ------' ;
+		}
+	}
+	if ( $nstrats == 2 ) {
+		$line1 .=         ',-------------------';
+		$line2 .=         '|      Section      ' ;
+		$line3 .= sprintf "|Rnk-%s|Rnk-%s| Score ", $Flt[1], $Flt[2] ;
+		$line4 .=         ' ----- ----- -------' ;
+		$Score_column = (length $line4) ;
+	}
+	if ( $nstrats == 3 ) {
+		$line1 .=         ',-------------------------' ;
+		$line2 .=         '|           Section       ' ;
+		$line3 .= sprintf "|Rnk-%s|Rnk-%s|Rnk-%s| Score ", $Flt[1], $Flt[2], $Flt[3] ;
+		$line4 .=         ' ----- ----- ----- -------' ;
+		$Score_column = (length $line4) ;
+	}
+	# Pct
+		$line1 .= ',------';
+		$line2 .= '|      ';
+		$line3 .= '| Pct  ';
+		$line4 .= ' ------';
+	# Score Adjustment?
+		if ($adjusted) {
+			$line1 .= ',--------';
+			$line2 .= '|        ';
+			$line3 .= '| Adjust ';
+			$line4 .= ' --------';
+		}
+	# The End
+	# Note the column of the 'F' in 'Final'.  This is where the award value goes. (%6.2f)
+	# If there is more than one pigmented point-type, that award is printed on the next line.
+	# It would be nice if they lined up.
+	if ($nstrats > 1 ) {
+		if ($Overall_flag) {
+			$line1 .= ",---------,\n";
+			$line2 .= "|Final    |\n";
+			$line3 .= "|Awards   |\n";
+			$line4 .= " --------- \n";
+		} else {
+			$line1 .= ",---------,\n";
+			$line2 .= "|Section  |\n";
+			$line3 .= "|Awards   |\n";
+			$line4 .= " --------- \n";
+		}
+	} else {
+		if ($Overall_flag) {
+			$line1 .= ",---------,\n";
+			$line2 .= "|Final    |\n";
+			$line3 .= "|Awards   |\n";
+			$line4 .= " --------- \n";
+		} else {
+			$line1 .= ",------,\n";
+			$line2 .= "|Sect. |\n";
+			$line3 .= "|Awards|\n";
+			$line4 .= " ------ \n";
+		}
+	}
+	print RESULTS "$line1";
+	print RESULTS "$line2";
+	print RESULTS "$line3";
+ 	print RESULTS "$line4";
+}
+
+sub pair_award {
+	my $d = substr($_[0],0,1) ;
+	my $total_score = 0 ;
+	my ($line, $line2 , $line3) ;
+	my $mppadding ;
+	my $score_unscaled ;
+	my $total_handicap ;
+	my $total_unscaled ;
+# hash %Clr defines a 3-character string for each 1-character pigmentation
+	my %Clr = ( 'R','Red', 'B','Blk', 'G','Gold', 'S','Sil' ) ; # G=Gold for pairs, Gld for teams
+	my $total_adjustment = 0 ;
+
+	foreach my $pair (1..$highest_pairnum) {
+		my $pair_id = "$pair" . "$d" ; # number + 'N' or 'E' (Mitchell) or '' (Howell)
+		if ( not exists $pairptr->{$pair_id} ) { ; # skip over missing pairs
+			print RESULTS "\n\n" unless $pair == $highest_pairnum;
+			next ;
+		}
+		$pct           = $pairptr->{$pair_id}{'pct'};
+		$eligible      = $pairptr->{$pair_id}{'eligibility'}; # not eligible if > 0
+		$score_final   = $pairptr->{$pair_id}{'score_final'};
+		$score_unscaled= $pairptr->{$pair_id}{'score_unscaled'};
+		$flt           = $pairptr->{$pair_id}{'strat_num'};
+		$name1         = $pairptr->{$pair_id}{'player'}[0]{'fname'} .
+	                  " $pairptr->{$pair_id}{'player'}[0]{'lname'}";
+		$name2         = $pairptr->{$pair_id}{'player'}[1]{'fname'} .
+	             	    " $pairptr->{$pair_id}{'player'}[1]{'lname'}" unless $isindy ;
+		$name3         = $pairptr->{$pair_id}{'player'}[2]{'fname'} .
+	                  " $pairptr->{$pair_id}{'player'}[2]{'lname'}" if $isbam ;
+		$name4         = $pairptr->{$pair_id}{'player'}[3]{'fname'} .
+	             	    " $pairptr->{$pair_id}{'player'}[3]{'lname'}" if $isbam ;
+		$total_score   += $score_final ; # keep a running total of the score
+
+		# assign MP award, plus its color and reason for this pair (team if isbam)
+		foreach my $index (0 .. $#mpcolors) { # 0, 1, ...
+			if ( exists $pairptr->{$pair_id}{'award'} ) { # win anything today?
+				if ( exists $pairptr->{$pair_id}{'award'}{'total'}[$index] ) {
+					$mp[$index]   = $pairptr->{$pair_id}{'award'}{'total'}[$index][0] ; # MP award amount
+					$pg[$index]   = $pairptr->{$pair_id}{'award'}{'total'}[$index][1] ; # MP single letter color 
+					$reason       = $pairptr->{$pair_id}{'award'}{'total'}[$index][2] ; # 'SA' or 'OB' etc.
+				} else {
+					$mp[$index] = 0 ; # alas, no award, at least for this color
+					$pg[$index] = '' ;
+					$reason     = '' ;
+				}
+			} else {
+				$mp[$index] = 0 ; # alas, no award at all
+				$pg[$index] = '' ;
+				$reason     = '' ;
+			}
+		}
+		if ($handicapped ) {
+			if ( exists $pairptr->{$pair_id}{'award'} ) { # win anything today?
+				if ( exists $pairptr->{$pair_id}{'award'}{'total'}[1] ) { # check for case of zero award after handicap
+					$mp[1]   = $pairptr->{$pair_id}{'award'}{'total'}[1][0] ; # MP award amount
+					$pg[1]   = $pairptr->{$pair_id}{'award'}{'total'}[1][1] ; # MP single letter color 
+					$reason  = $pairptr->{$pair_id}{'award'}{'total'}[1][2] ; # 'SA' or 'OB' etc.
+				} else {
+					$mp[1]   = 0 ;
+					$pg[1]   = '' ; 
+					$reason  = '' ;
+				}
+			} else {
+				$mp[1]   = 0 ;
+				$pg[1]   = '' ; 
+				$reason  = '' ;
+			}
+		}
+		# Strat A section rank, overall rank and possible qual
+		# Rank can include ties - 1/2  or 3/5.  First # is _rank_low, second # is _rank_high
+		my $sral = $pairptr->{$pair_id}{'rank'}[0]{'section_rank_low'} ;
+		my $srah = $pairptr->{$pair_id}{'rank'}[0]{'section_rank_high'} ;
+		$sra = $sral > 0 ? $sral : '.' ; # either a number or a dot
+		$sra.= $srah > 0 ? "/$srah" : '' ; # tied?
+		$sra = ' NE' if $eligible == 10 and $flt == 1 ;
+		my $oral = $pairptr->{$pair_id}{'rank'}[0]{'overall_rank_low'} ;
+		my $orah = $pairptr->{$pair_id}{'rank'}[0]{'overall_rank_high'} ;
+		$ora = $oral > 0 ? $oral : '.' ;
+		$ora.= $orah > 0 ? "/$orah" : '' ;
+		$ora = 'NE ' if $eligible == 10 and $flt == 1 ;
+		$qa = $pairptr->{$pair_id}{'rank'}[0]{'qual_flag'} > 0 ? 'Q' : ' ';
+
+		# Strat B section rank, overall rank and possible qual
+		# if this player is in flight B or C, they are eligible for strat A ranking too
+		if ( $flt > 1 ) { # flight B or C
+			my $srbl = $pairptr->{$pair_id}{'rank'}[1]{'section_rank_low'} ;
+			my $srbh = $pairptr->{$pair_id}{'rank'}[1]{'section_rank_high'} ;
+			$srb = $srbl > 0 ? $srbl : '.' ; # either a number or a dot
+			$srb.= $srbh > 0 ? "/$srbh" : '' ; # tied?
+			$srb = ' NE' if $eligible == 10 and $flt == 2 ;
+			my $orbl = $pairptr->{$pair_id}{'rank'}[1]{'overall_rank_low'} ;
+			my $orbh = $pairptr->{$pair_id}{'rank'}[1]{'overall_rank_high'} ;
+			$orb = $orbl > 0 ? $orbl : '.' ;
+			$orb.= $orbh > 0 ? "/$orbh" : '' ;
+			$orb = 'NE ' if $eligible == 10 and $flt == 2 ;
+			$qb = $pairptr->{$pair_id}{'rank'}[1]{'qual_flag'} > 0 ? 'Q' : ' ';
+		} else { $srb = $orb = '.' ; $qb = ' ' ; }
+
+		# Strat C section rank, overall rank and possible qual
+		# if this player is in flight C, they are eligible for strat A & B ranking too
+		if ( $flt > 2 ) { # flight C only
+			my $srcl = $pairptr->{$pair_id}{'rank'}[2]{'section_rank_low'} ;
+			my $srch = $pairptr->{$pair_id}{'rank'}[2]{'section_rank_high'} ;
+			$src = $srcl > 0 ? $srcl : '.' ; # either a number or a dot
+			$src.= $srch > 0 ? "/$srch" : '' ; # tied?
+			$src = ' NE' if $eligible == 10 and $flt == 3 ;
+			my $orcl = $pairptr->{$pair_id}{'rank'}[2]{'overall_rank_low'} ;
+			my $orch = $pairptr->{$pair_id}{'rank'}[2]{'overall_rank_high'} ;
+			$orc = $orcl > 0 ? $orcl : '.' ;
+			$orc.= $orch > 0 ? "/$orch" : '' ;
+			$orc = 'NE ' if $eligible == 10 and $flt == 3 ;
+			$qc = $pairptr->{$pair_id}{'rank'}[2]{'qual_flag'} > 0 ? 'Q' : ' ';
+		} else { $src = $orc = '.' ; $qc = ' ' ; }
+
+		if ($isindy) {
+			$line  = sprintf "%2u %-23s",      $pair, $name1 ;
+		} else {
+			$line  = sprintf "%2u %-23s%-23s", $pair, $name1, $name2 ;
+			$line3 = sprintf "   %-23s%-22s" ,        $name3, $name4 if $isbam ;
+		}
+		$line .= ' '; # 1 space after end of Name field
+
+		# Flight - print flight only if more than 1 strat
+		if ($nstrats > 1 ) {
+			$line .= center ($Flt[$flt],3) ;
+			$line .= ' '; # 1 space at end of Flt field
+		}
+		# Qual ?
+		if ( $Qual ) {
+			if ($nstrats == 1 ) {
+				$line .= center ($qa,3) . ' ' ; # 3 char Qual field + 1 space
+			}
+			if ($nstrats == 2 ) {
+				$line .= center ($qa,3) . ' ' . center ($qb,3) . ' ' ;
+			}
+			if ($nstrats == 3 ) {
+				$line .= center ($qa,3) . ' ' . center ($qb,3) . ' ' . center ($qc,3) . ' ';
+			}
+			$line .= ' '; # 1 space delimiter at end of Qual field
+		}
+		# Overall ranking ? - 5 char field, centered under the n in Rnk-A if 2 or 2 or 3 strats!!
+		if ( $Overall_flag ) {
+			if ( $nstrats == 1) {
+				$ora = ' ' if $ora eq '.' ;
+				$line .= ' ' . center ($ora,3) . '   '; # 6 char field - ( 1 leading sp, 3 char string with 2 trailing spaces) + space delimiter
+			} else {
+				$line .= center ($ora,3) . '   '; # 5 char field - ( 3 char string with 2 trailing spaces) + space delimiter
+			}
+			if ( $nstrats > 1 ) { 
+				$line .= center($orb,3) . '  '; # 5 char field 
+				if ( $nstrats == 2 ) { # no trailing space if only 2 strats,
+					$line .= '|' ; # if no more strats
+				} else {
+					$line .= ' ' ; # if strat C is next
+				}
+			}
+			if ( $nstrats > 2 ) { 
+				$line .= center($orc,3) . '  |'; # 5 char field + | delimiter
+			}
+		}
+
+		if ( $handicapped ) {
+			my $hsral = $pairptr->{$pair_id}{'rank'}[0]{'section_rank_low'} ; # rank after handicapping
+			my $hsrah = $pairptr->{$pair_id}{'rank'}[0]{'section_rank_high'} ; # rank after handicapping
+			my $hsra  = $hsral > 0 ? $hsral : ' ' ; # either a number or a space
+				 $hsra .= $hsrah > 0 ? "/$hsrah" : '' ; # tied?
+
+			my $usral = $pairptr->{$pair_id}{'rank'}[1]{'section_rank_low'} ; # unscaled rank 
+			my $usrah = $pairptr->{$pair_id}{'rank'}[1]{'section_rank_high'} ; # unscaled rank
+			my $usra  = $usral > 0 ? $usral : ' ' ; # either a number or a space
+				 $usra .= $usrah > 0 ? "/$usrah" : '' ; # tied?
+
+			$line .= center ($hsra,3) . '   ' ; # Section rank: 3 char rank field + 2 spaces, then single space delimiter
+			my $handicap = $score_final - $score_unscaled ;
+			$line .= sprintf "%6.2f %7.2f ", $score_final, $handicap ;
+			$total_handicap += $handicap       if $handicapped ;
+			$total_unscaled += $score_unscaled if $handicapped ;
+			$line .= ' ' . center ($usra,3) . '   ' ; # Section rank: 1 sp + 3 char rank field + 2 spaces, then single space delimiter
+			$line .= sprintf "%6.2f", $score_unscaled ;
+		} else { # not handicapped ...
+			# Section ranking - centered under the - in Rnk-A if Overalls!!
+			# Section ranking - centered under the k in Rnk-A if NOT Overalls!!
+			$sra = ' ' if $sra eq '.' and $nstrats == 1 ; # omit '.' if only 1 strat
+			if ( $nstrats == 1 ) { 
+				if ( $Overall_flag ) {
+					$line .= center ($sra,3) . '   ' ; # Section rank: 3 char rank field + 2 spaces, then single space delimiter
+				} else {
+					$line .= center ($sra,3) . '   ' ; # Section rank: 3 char rank field + 2 spaces, then single space delimiter
+				}
+			}
+			if ( $nstrats > 1 ) { 
+				if ( $Overall_flag ) {
+					$line .= '  ' . center ($sra,3) . '   ' . center ($srb,3) ;
+				} else {
+					$line .= center ($sra,5) . ' ' . center ($srb,5) ; 
+				}
+				if ( $nstrats > 2 ) { # no trailing space if only 2 strats,
+					$line .= ' ' ;      # if strat C is next
+				}
+			}
+			if ( $nstrats > 2 ) { 
+				if ( $Overall_flag ) {
+					$line .= '  ' . center ($src,3) ;
+				} else {
+					$line .= center ($src,5) ; 
+				}
+			}
+		}
+
+		# Score
+		$line .= ' ' if $Overall_flag and $nstrats > 1 ; # if Overalls, score is offset 1 char to the right!
+		if ( $nstrats == 1 ) {
+			$line .= (sprintf "%6.2f", $score_final) if not $handicapped ;
+		} else {
+			$line .= (sprintf " %7.2f", $score_final) if not $handicapped ;
+		}
+		# Pct
+		$line .= sprintf " %6.2f", $pct ;
+		# Score Adjustment
+		if ( $adjusted ) {
+			$total_adjustment += $pairptr->{$pair_id}{'score_adjustment'} ;
+			if ( $pairptr->{$pair_id}{'score_adjustment'} != 0 ) {
+				$line .= sprintf "   %-5.2f", $pairptr->{$pair_id}{'score_adjustment'} ;
+			} else {
+				$line .= ' ' x 8 ;
+			}
+		}
+		# Award amount
+		if ($handicapped) {
+			if ( $mp[0] > 0 ) {
+				if ( exists $mp[1] ) {
+					$line .= sprintf " %5.2f ", $mp[0] + $mp[1] ;
+				} else {
+					$line .= sprintf " %5.2f ", $mp[0] ;
+				}
+			} elsif ( exists $mp[1] and $mp[1] > 0 ) { # if handicapped, maybe earned only handicapped award 
+				$line .= sprintf " %5.2f ", $mp[1] ;
+			} else { # no winnings today ...
+				$line .= '       ' ; # fieldwidth=7
+			}
+			$line .= "\n\n" if ! $isindy ;
+			print RESULTS "$line" ;
+		} else { # not handicapped
+			if ( $mp[0] > 0 ) {
+				$line .= sprintf " %5.2f", $mp[0] ;
+			} else { # no winnings today ...
+				$line .= '       ' ;
+			}
+			# ? append mp Award color or reason? 'Red' or '(SA)'  who knows?
+			# Best guess - if more than one mpcolor, omit reason, append 3-character color; if only one color, add reason in ()
+			if ( scalar @mpcolors > 1 ) {  # if more than one possible color award
+				$mppadding = (length $line) - 5 ; # offset second line by this many spaces
+				if ( $mp[0] > 0 ) {
+					$line .= sprintf "%-4s\n", $Clr{$pg[0]} ; # append the 3-char color
+				} else {
+					$line .= "   \n" if $nstrats > 1; 
+					$line .= "   \n" if $nstrats == 1; 
+				}
+				if ( $mp[1] > 0 ) { # should always be true.  If there was more than 1 color award and you won color 1, 
+														# you will almost have had to win some color 2 award too.
+					if ( $pg[0] eq 'G' ) { # if first award was Gold, combine the red/black in the next line (Inst MP game)
+						$line2 = ' ' x $mppadding ; # padding spaces for second line containing second color award
+						my $RBcombined = 'R/B' ; # special case
+						$line2.= sprintf "%5.2f%-4s\n", $mp[1]+$mp[2], $RBcombined; # add a second line with second color award amount
+					} else { # only 2 colors, usually R & B
+						$line2 = ' ' x $mppadding ; # padding spaces for second line containing second color award
+						$line2.= sprintf "%5.2f%-4s\n", $mp[1], $Clr{$pg[1]}; # add a second line with second color award amount
+					}
+				} else {
+					$line2 ="\n";
+				}
+				print RESULTS "$line" ;
+				print RESULTS "$line2" ;
+			} else { # regular club black points so just append the reason, then add a blank line
+				if ( $mp[0] > 0 ) {
+					if ( $nstrats > 1 ) {
+						$reason =~ s/S// if not $Overall_flag ; # strip off 'S' from 'SA' reason if no overalls
+						$line .= sprintf "(%s)", $reason ;
+						$line .= ' ' if not $Overall_flag;
+					} else { # if nstrats==1 and Overall_flag is true, add (O) for reason
+						$reason =~ s/A// ; # strip off 'A' from 'O/SA' reason if only 1 strat 
+						$line .= sprintf "(%s)", $reason if $Overall_flag ;
+						$line .= ' '; # reason not req'd if only 1 strat
+					}
+				} else { # no winnings today ...
+						$line .= '   ' if $nstrats == 1 and $Overall_flag ;
+						$line .= '   ' if $nstrats > 1 ;
+				}
+				if ($isbam) {
+					print RESULTS "$line\n\n"  ;
+					print RESULTS "$line3\n\n" ;
+				} elsif ($isindy) {
+					print RESULTS "$line\n\n" ;
+				} else { # ispairs
+					print RESULTS "\n\n$line" ;
+				}
+			}
+		}
+	} # foreach $pair
+	print RESULTS "\n\n" ;
+
+	# format the score line
+	# convert $total_score to fp string
+	$total_score    = sprintf "%8.2f", $total_score ;
+	$total_handicap = sprintf "%8.2f", $total_handicap if $handicapped ;
+	$total_unscaled = sprintf "%8.2f", $total_unscaled if $handicapped ;
+	$Score_column++ if $Overall_flag and $nstrats > 1 ; # if overalls, score is pushed over 1 column, unless only 1 strat.  thanks.
+	my	$totalscorepadding ;
+	$totalscorepadding = " " x ($Score_column - 48 - length $total_score ) ;
+	$totalscorepadding = " " x ($Score_column - 25 - length $total_score ) if $isindy ;
+	if ( !$handicapped ) {
+		$line = sprintf "\n                                          Totals%s%s", $totalscorepadding, $total_score if ! $isindy;
+		$line = sprintf "\n                   Totals%s%s", $totalscorepadding, $total_score if $isindy;
+	} else { 
+		$line = sprintf "\n                                          Totals%s%s%s      %s", $totalscorepadding, $total_score, 
+		  $total_handicap, $total_unscaled if ! $isindy;
+		$line = sprintf "\n                   Totals%s%s%s      %s", $totalscorepadding, $total_score, 
+		  $total_handicap, $total_unscaled if $isindy;
+	}
+	if ( $adjusted ) {
+		$line .= (' ' x 9) . sprintf "%6.2f", $total_adjustment ;
+	} else {
+		$line .= (' ' x 7) ;
+	}
+	print RESULTS $line ;
+}
+
+sub team_header_table {
+	my $line ; # string
+
+	# set Qual
+	foreach my $team ( keys $gm->{'event'}[$event]{'section'}{$section}{'entry'} ) {
+		foreach my $rnk ( 0 .. 2 ) {
+			$Qual++ if (exists $teamptr->{$team}{'rank'}[$rnk] and 
+							        $teamptr->{$team}{'rank'}[$rnk]{'qual_flag'} > 0 ) ;
+		}
+	}
+
+	my $flt1teams = 0 ;
+	my $flt2teams = 0 ;
+	my $flt3teams = 0 ;
+	$flt1teams = scalar ( keys $gm->{'event'}[$event]{'section'}{$section}{'entry'} );
+	foreach my $team ( keys $gm->{'event'}[$event]{'section'}{$section}{'entry'} ) {
+		$flt = $teamptr->{"$team"}{'strat_num'}; # 1=A,2=B,3=C
+		$flt2teams++ if $flt >= 2 ; 
+		$flt3teams++ if $flt == 3 ; 
+	}
+	my $TEAMSINSTRATstring ; 
+	# omit 'A=' if only 1 strat 
+	$TEAMSINSTRATstring  = $nstrats   > 1 ? "TEAMS IN STRAT $Flt[1]=$flt1teams" : "TEAMS>   $flt1teams" ; 
+	$TEAMSINSTRATstring .= $nstrats   > 1 ?               "/$Flt[2]=$flt2teams" : '' ;
+	$TEAMSINSTRATstring .= $nstrats   > 2 ?               "/$Flt[3]=$flt3teams" : '' ;
+
+	$line = sprintf "\nEVENT>%-64s|Page> 1\n", $event_name;
+	print RESULTS "$line" ;
+	print RESULTS "------------------------,---------------------,----------------------- ---------\n";
+
+	if ( $rating =~ m/STAC/ ) {
+		if ( $event_code ne '' ) {
+			$line = sprintf "DATE>%-19s|SANCTION>%-12s| %10s %5s|EVENT CODE>%04u\n", $date, $sanction, $slash_date, $time, $event_code;
+		} else {
+			$line = sprintf "DATE>%-19s|SANCTION>%-12s| %10s %5s\n", $date, $sanction, $slash_date, $time;
+		}
+	} else {
+		$line = sprintf "DATE>%-19s|CLUB NO.>%-10u  | %10s %5s\n", $date, $club_num, $slash_date, $time;
+	}
+	
+	print RESULTS "$line" ;
+	print RESULTS "---------------------,-- --------------------- -----------,---------------------\n";
+	$line = sprintf "DIR> %-16s|RATING>%-29s|GAME>%s\n", $director, $rating, $event_scoring;
+	print RESULTS "$line" ;
+	print RESULTS "----------,---------- ,-------------------------,--------- ---------------------\n";
+	$line = sprintf "ROUNDS>%2u |BDS/RD> %2u |MP LIMITS>%-15s|CLUB>%-25s\n", $rounds, $boards_per_round, $MP_LIMITS, $club;
+	print RESULTS "$line" ;
+	print RESULTS "---------- ----------- ------------------------- -------------------------------\n";
+	if ( $ishomestyle ) {
+		print RESULTS "PAIRS>   4\n" ;
+	} else {
+		print RESULTS "$TEAMSINSTRATstring\n" ;
+	}
+
+	my $line1 = '--------------------------,--------,----------------------,--------' ;
+	my $line2 = '                          | Master |                      | Master ' ;
+	my $line3 = ' No Name                  | Points |Name                  | Points ' ;
+	my $line4 = '-------------------------- -------- ---------------------- --------' ;
+	# Flt ?
+	if ( $nstrats > 1 ) { # specify the flight only if there's > 1
+		$line1 .= ',-----' ;
+		$line2 .= '|     ' ;
+		$line3 .= '|  Flt' ;
+		$line4 .= ' -----' ;
+	}
+	# GNT Qualifiers ?
+	if ( $Qual ) {
+		if ( $nstrats == 1 ) {
+			$line1 .= ',----' ;
+			$line2 .= '|    ' ;
+			$line3 .= '|Qual' ;
+			$line4 .= ' ----' ;
+		}
+		if ( $nstrats == 2 ) {
+			$line1 .=         ',--------';
+			$line2 .=         '|Qualify ' ;
+			$line3 .= sprintf "| %-2s  %-2s ", $Flt[1], $Flt[2] ;
+			$line4 .=         ' --------' ;
+		}
+		if ( $nstrats == 3 ) {
+			$line1 .=         ',------------' ;
+			$line2 .=         '| Qualifiers ' ;
+			$line3 .= sprintf "| %s   %s   %s  ", $Flt[1], $Flt[2], $Flt[3] ;
+			$line4 .=         ' ------------' ;
+		}
+	}
+	if ( $nstrats > 1 ) { # specify the flight only if there's > 1
+		$line1 .= ',-------' ;
+		$line2 .= '|       ' ;
+		$line3 .= '|  Wins ' ;
+		$line4 .= ' -------' ;
+	} else {
+		$line1 .= ',---------' ;
+		$line2 .= '|         ' ;
+		$line3 .= '|    Wins ' ;
+		$line4 .= ' ---------' ;
+	}
+
+	$line1 .= ',-------,' ;
+	$line2 .= '|       |' ;
+	$line3 .= '| Score |' ;
+	$line4 .= ' ------- ' ;
+	if ( $nstrats == 1 ) { 
+		$line1 .= '---------,' ;
+		$line2 .= ' Overall |' ;
+		$line3 .= '   Rank  |' ;
+		$line4 .= '--------- ' ;
+	}
+	if ( $nstrats == 2 ) {
+		$line1 .=         '------------,' ;
+		$line2 .=         'Overall Rank|' ;
+		$line3 .= sprintf "   %-2s    %-2s |", $Flt[1], $Flt[2] ;
+		$line4 .=         '------------ ' ;
+	}
+	if ( $nstrats == 3 ) {
+		$line1 .=         '------------------,' ;
+		$line2 .=         '   Overall Rank   |' ;
+		$line3 .= sprintf "   %s     %s     %s  |", $Flt[1], $Flt[2], $Flt[3] ;
+		$line4 .=         '------------------ ' ;
+	}
+
+	print RESULTS "$line1\n";
+	print RESULTS "$line2\n";
+	print RESULTS "$line3\n";
+ 	print RESULTS "$line4\n";
+	$header_length = length $line3 ;
+
+}
+
+sub	team_award {
+	my ($line, $line2 , $line3) ;
+	my $mppadding ;
+	my $nplayers ;
+
+	my $total_score = 0 ;
+	my $total_wins  = 0 ;
+
+	# hash %Clr defines a 3-character string for each 1-character pigmentation
+	my %Clr = ( 'R','Red', 'B','Blk', 'G','Gld', 'S','Sil' ) ;
+
+	foreach my $team ( sort numerically keys $gm->{'event'}[$event]{'section'}{$section}{'entry'} ) {
+		$eligible    = $teamptr->{$team}{'eligibility'}; # not eligible if > 0
+		$score_final = $teamptr->{$team}{'score_final'};
+		$flt         = $teamptr->{$team}{'strat_num'};
+		$total_score += $score_final ; # keep a running total of all scores
+
+		$nplayers = scalar @{$teamptr->{$team}{'player'}} ;
+		my ( @name, @city_state, %mp, %pg, %reason, @award ) ;
+		foreach my $plyr ( 0 .. $nplayers-1 ) { # $plyr = 4 to 6 members: 0,1,2,3[,4,5] 
+			$name[$plyr]       = $teamptr->{$team}{'player'}[$plyr]{'fname'} .
+	   	                   " $teamptr->{$team}{'player'}[$plyr]{'lname'}";
+			$city_state[$plyr] = $teamptr->{$team}{'player'}[$plyr]{'city'} .
+			                   " $teamptr->{$team}{'player'}[$plyr]{'state'}" ;
+
+			# assign MP award, if any, plus its color and reason for this team
+			if (exists $teamptr->{$team}{'award'} ) {
+				foreach my $clr (0 .. $#mpcolors) { # 0, 1, ...
+					$mp{$plyr}{$clr}   = $teamptr->{$team}{'award'}{'total'}[$clr][0] ; # MP award amount
+					$pg{$plyr}{$clr}   = $teamptr->{$team}{'award'}{'total'}[$clr][1] ; # MP single letter color 
+					$reason{$plyr}     = $teamptr->{$team}{'award'}{'total'}[$clr][2] ; # 'SA' or 'OB' etc.
+				}
+			} else {
+				foreach my $clr (0 .. $#mpcolors) { # 0, 1, ...
+					$mp{$plyr}{$clr} = 0 ; # alas, no award at all
+					$pg{$plyr}{$clr} = '' ;
+					$reason{$plyr}   = '' ;
+				}
+			}
+			# find mp Award color or reason? '1.23Red' or '1.23(B)'.  Must do this on a per-player basis,
+			# since each player can possibly earn different award amounts.
+			# Best guess - if more than one mpcolor, omit reason, append 3-character color; if only one color, add reason in ()
+			if ( scalar @mpcolors > 1 ) {  # if more than one possible color award
+				foreach my $clr ( 0, 1 ) {
+					if ( $mp{$plyr}{$clr} > 0 ) {
+						$award[$plyr][$clr] = sprintf "%5.2f%3s", $mp{$plyr}{$clr}, $Clr{$pg{$plyr}{$clr}} ; # append the 3-char color;
+					} else {
+						$award[$plyr][$clr] = '        ' ; # 8 spaces
+					}
+				}
+			} else { # regular club black points so just append the reason, then add a blank line
+				if ( $mp{$plyr}{0} > 0 ) {
+					if ( $nstrats > 1 ) { # add '(strat)' only if more than 1
+						if ( defined $reason{$plyr} and $reason{$plyr} =~ /O/ ) {
+							$reason{$plyr} =~ s/O// ;     # remove 'O from OA/OB/OC' - all awards inside () are overall
+							$award[$plyr][0] = sprintf "%5.2f(%s)", $mp{$plyr}{0}, $reason{$plyr} ;
+						} else {
+							$award[$plyr][0] = sprintf "%5.2f   ", $mp{$plyr}{0} ;
+						}
+					} else {
+						$award[$plyr][0] = sprintf "%5.2f   ", $mp{$plyr}{0} ;
+					}
+				} else {
+					$award[$plyr][0] = '        ' ; # 8 spaces
+				}
+				$award[$plyr][1] = '        ' ; # 8 spaces
+			}
+		}
+
+		if ( exists $teamptr->{$team}{'rank'}[0]{'overall_rank_low'} ) {
+			# Strat A overall rank and possible qual
+			# Rank can include ties - 1/2  or 3/5.  First # is _rank_low, second # is _rank_high
+			my $oral = $teamptr->{$team}{'rank'}[0]{'overall_rank_low'} ;
+			my $orah = $teamptr->{$team}{'rank'}[0]{'overall_rank_high'} ;
+			$ora = $oral > 0 ? $oral : '.' ;
+			$ora.= $orah > 0 ? "/$orah" : '' ;
+#			$ora = ' NE' if $eligible == 10 and $flt == 1 ;
+			$ora = ' NE' if $eligible == 10 ;
+			$qa = ( $teamptr->{$team}{'rank'}[0]{'qual_flag'} > 0 ) ? 
+							( $teamptr->{$team}{'rank'}[0]{'qual_flag'} == 15000 ) ? ' NE' : 'Q' 
+							: ' ' ;
+
+			# Strat B overall rank and possible qual
+			# if this player is in flight B or C, they are eligible for strat A ranking too
+			if ( $flt > 1 ) { # flight B or C
+				if ( exists $teamptr->{$team}{'rank'}[1] ) {
+					my $orbl = $teamptr->{$team}{'rank'}[1]{'overall_rank_low'} ;
+					my $orbh = $teamptr->{$team}{'rank'}[1]{'overall_rank_high'} ;
+					$orb = $orbl > 0 ? $orbl : '.' ;
+					$orb.= $orbh > 0 ? "/$orbh" : '' ;
+					$qb = ( $teamptr->{$team}{'rank'}[1]{'qual_flag'} > 0 ) ? 
+									( $teamptr->{$team}{'rank'}[1]{'qual_flag'} == 15000 ) ? ' NE' : 'Q' 
+									: ' ' ;
+				} else { 
+					$orb = '.' ; $qb = ' ' ; 
+				}
+			} else { $orb = '.' ; $qb = ' ' ; } # flight A players ineligible for B award and quals
+			$orb = ' NE' if $eligible == 10 and $flt >= 2 ;
+	
+			# Strat C overall rank and possible qual
+			# if this player is in flight C, they are eligible for strat A & B ranking too
+			if ( $flt > 2 ) { # flight C only
+				if ( exists $teamptr->{$team}{'rank'}[2] ) { # for teams, sometimes flt C teams have no rank[2] array!!
+					my $orcl = $teamptr->{$team}{'rank'}[2]{'overall_rank_low'} ;
+					my $orch = $teamptr->{$team}{'rank'}[2]{'overall_rank_high'} ;
+					$orc = $orcl > 0 ? $orcl : '.' ;
+					$orc.= $orch > 0 ? "/$orch" : '' ;
+					$qc = ( $teamptr->{$team}{'rank'}[2]{'qual_flag'} > 0 ) ? 
+									( $teamptr->{$team}{'rank'}[2]{'qual_flag'} == 15000 ) ? ' NE' : 'Q' 
+									: ' ' ;
+				} else { 
+					$orc = '.' ; $qc = ' ' ; 
+				}
+			} else { $orc = '.' ; $qc = ' ' ; } # flight A & B players ineligible for C award and quals
+			$orc = ' NE' if $eligible == 10 and $flt == 3 ;
+		}
+
+		my $wins = 0 ;
+		for my $rnd ( 0 .. $rounds-1) { # array of rounds
+			if ( $isteams ) {
+				if ( $event_scoring =~ m/win/i ) {
+					$wins += $matchptr->{$team}[$rnd]{'VPs'} ; # if W/L, VPs field contains fractions of wins
+				} else {
+					$wins += $matchptr->{$team}[$rnd]{'wins'} ;
+				}
+			} else { # ishomestyle 
+				$wins = $score_final ;
+				next ;
+			}
+		}
+		$total_wins  += $wins ; # keep a running total of wins
+
+		my ($line1, $line2, $line3, $line4, $line5, $line6 ) ;
+		if ( $ishomestyle ) {
+			$line1   = sprintf " %2u %-22s %8s %-22s %8s ",$team,   $name[0], $award[0][0], $name[1],       $award[1][0];
+			$line2   = sprintf "    %-22s %8s %-22s %8s ", $city_state[0],    $award[0][1], $city_state[1], $award[1][1];
+		} else {
+			$line1   = sprintf "    %-22s %8s|%-22s %8s|",          $name[0], $award[0][0], $name[1],       $award[1][0];
+			$line2   = sprintf "    %-22s %8s|%-22s %8s|", $city_state[0],    $award[0][1], $city_state[1], $award[1][1];
+			$line3   = sprintf " %2u %-22s %8s|%-22s %8s|",$team,   $name[2], $award[2][0], $name[3],       $award[3][0];
+			$line4   = sprintf "    %-22s %8s|%-22s %8s|", $city_state[2],    $award[2][1], $city_state[3], $award[3][1];
+		}	
+		if ( $nplayers > 4) { # 5th player on team?
+			$line5   = sprintf "    %-22s %8s|", $name[4],          $award[4][0];
+			$line6   = sprintf "    %-22s %8s|", $city_state[4],    $award[4][1];
+		}
+		my $no6thPlayer = ' ' x 31 ; # blank field space if no 6th player
+		if ( $nplayers > 5) { # 6th player on team?
+			$line5   .= sprintf "%-22s %8s|", $name[5],       $award[5][0] ;
+			$line6   .= sprintf "%-22s %8s|", $city_state[5], $award[5][1];
+		} else {
+			$line5   .= ' ' x 31 . '|' ; # blank field space if no 6th player
+			$line6   .= ' ' x 31 . '|' ;
+		}
+
+		# Flight?
+		if ($nstrats > 1 ) {
+			$line1 .= ' ' x 5 ;
+			$line2 .= ' ' x 5 ;
+			$line3 .= sprintf " %2s  ", $Flt[$flt] ;
+			$line4 .= ' ' x 5 ;
+		} # else no flight field if only 1 strat
+		# Qual ?
+		if ( $Qual ) {
+			if ($nstrats == 1 ) {
+				$line1 .= ' ' x 4  ;
+				$line2 .= ' ' x 4  ;
+				$line3 .= ' ' . center ($qa,3) . ' ' ; # 3 char Qual field + 1 space
+				$line4 .= ' ' x 4  ;
+			}
+			if ($nstrats == 2 ) {
+				$line1 .= ' ' x 9  ;
+				$line2 .= ' ' x 9  ;
+				$line3 .= ' ' . center ($qa,3) . ' ' . center ($qb,3) . ' ' ;
+				$line4 .= ' ' x 9  ;
+			}
+			if ($nstrats == 3 ) {
+				$line1 .= ' ' x 13  ;
+				$line2 .= ' ' x 13  ;
+				$line3 .= ' ' . center ($qa,3) . ' ' . center ($qb,3) . ' ' . center ($qc,3) . ' ' ;
+				$line4 .= ' ' x 13  ;
+			}
+		}
+
+		# Wins
+		if ($nstrats > 1 ) {
+			$line1 .= ' ' x 8 ;
+			$line2 .= ' ' x 8 ;
+			# if $wins contains a tie (0.5), print %5.2f; otherwise, round and print as unsigned int
+			if ( $wins-(int $wins)==0.5 ) {
+				$line3 .= sprintf "   %5.2f", $wins ;
+			} else {
+				$line3 .= sprintf "    %u   ", sprintf "%1.0f", $wins ;
+			}
+			$line4 .= ' ' x 8 ;
+		} else { # 1 strat
+			if ( $ishomestyle ) { # wins and score go on line1
+				if ( $wins-(int $wins)==0.5 ) {
+					$line1 .= sprintf "    %5.2f", $wins ;
+					$line2 .= ' ' x 9 ;
+				} else {
+					$line1 .= sprintf "     %u   ", sprintf "%1.0f", $wins ;
+					$line2 .= ' ' x 9 ;
+				}
+			} else { # not homestyle
+				$line1 .= ' ' x 9 ;
+				$line2 .= ' ' x 9 ;
+				if ( $wins-(int $wins)==0.5 ) {
+					$line3 .= sprintf "    %5.2f", $wins ;
+				} else {
+					$line3 .= sprintf "     %u   ", sprintf "%1.0f", $wins ;
+				}
+				$line4 .= ' ' x 9 ;
+			}
+		}
+		# Score
+		if ( $ishomestyle ) { # wins and score go on line1
+			$line1 .= sprintf "  %6.2f       \n", $score_final ;
+			$line2 .= " \n" ;
+		} else {
+			$line1 .= "|\n" ;
+			$line2 .= "|\n" ;
+			$line3 .= sprintf "| %6.2f ", $score_final ;
+			$line4 .= "|\n" ;
+		}
+		# Overall ranking ?
+		if ( not $ishomestyle ) { # no overalls for homestyle pairs
+			$ora = ' ' if $ora eq '.' and $nstrats == 1 ; # omit '.' if only 1 strat
+			$line3  .= '  ' . center($ora, 3) . ' ' ;
+
+			if ( $nstrats > 1 ) { 
+			$line3  .= '  ' . center($orb, 3) . ' ' ;
+			}
+			if ( $nstrats > 2 ) { 
+			$line3  .= '  ' . center($orc, 3) . ' ' ;
+			}
+			$line3 .= ' ' if $nstrats > 1 ; # ugh
+			$line3 .= "\n" ;
+		}
+		print RESULTS $line1, $line2 ;
+		print RESULTS $line3, $line4 if not $ishomestyle ;
+  	print RESULTS $ishomestyle ? "\n" : '- ' x ($header_length/2) . "\n" ;
+	} # foreach $team
+
+	# format the score line
+	# convert $total_score to fp string
+	my $TOTALS  = ' ' x ($header_length - 42) ; 
+	$TOTALS  = ' ' x ($header_length - 33) if $nstrats==1; 
+	$TOTALS  = ' ' x ($header_length - 36) if $nstrats==2; 
+	$TOTALS .= sprintf "TOTALS %7.2f %7.2f\n\n", $total_wins, $total_score ;
+	print RESULTS $TOTALS ;
+}
+
+sub	team_recap {
+	my ($line1, $line2) ;
+	my $round_header  ;
+
+	my %wlresult = ( 0=>'L', 1=>'W', 0.5=>'TIE', 0.25=>'LT', 0.75=>'WT' ) ; # xlate num to chars
+	my $centered_event_name = center ($event_name, 92) ;
+	print RESULTS "$centered_event_name\n\n" ;
+	print RESULTS "                                         **ROUND**                                          \n" ;
+	$round_header = 'TEAM #' ;
+	for my $rnd ( 1 .. $rounds ) { # array of rounds
+		$round_header .= "         $rnd" ;
+	}
+	print RESULTS "$round_header\n  \\\/\n" ;
+
+	# use the entry list of teams.  Something weird about 'matches' hash list: it has 'matches' in the list!
+	foreach my $team (sort numerically keys $gm->{'event'}[$event]{'section'}{$section}{'entry'} ) {
+		$line1 = sprintf "%4u>     ", $team ;
+		$line2 = '      ' ;
+	 	foreach my $rnd ( 0 .. $rounds-1 ) { # 0,1 ... number of rounds-1
+			# 10 character field, centered
+			my $matchandresults = center ((sprintf "v%u %-d",  $matchptr->{$team}[$rnd]{'vs_team'}, $matchptr->{$team}[$rnd]{'IMPs'}), 10);
+			$line1 .= sprintf "%10s", $matchandresults ;
+			my $score = $matchptr->{$team}[$rnd]{'VPs'} ; 
+			if ( $event_scoring =~ m/win/i ) {
+				$line2 .= sprintf "       %3s"  , $wlresult{$score}; 
+			} else {
+				$line2 .= sprintf "        %2u"  , $score; 
+			}
+		}	
+		print RESULTS "$line1\n$line2\n\n" ;
+	}
+}

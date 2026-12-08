@@ -1,0 +1,1067 @@
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2018\01\180111A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2018\01\180117A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2018\04\180419A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2018\04\180423AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2018\06\180607A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2019\11\191106A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2019\12\191212A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2019\12\191230A.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\01\200102AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\01\200106AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\01\200108AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\01\200109AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\01\200113AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\01\200116AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\01\200123AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\01\200127AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\01\200130AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\02\200203AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\02\200206AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\02\200210AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\02\200212AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\02\200213AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\02\200217AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\02\200219AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\02\200220AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\02\200224AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\02\200227AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\03\200302AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\03\200305AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\03\200309AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2020\03\200311AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\07\210705A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\07\210708AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\07\210712AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\07\210715AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\07\210719AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\07\210722AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\07\210729AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\08\210802AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\08\210805AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\08\210809AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\08\210812AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\08\210816AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\08\210819AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\08\210823AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\08\210830AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\09\210902AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\09\210909AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\09\210913AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\09\210916AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\09\210920AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\09\210923AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\09\210927AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\10\211004AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\10\211007AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\10\211011AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\10\211014AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\10\211018AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\10\211025AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\10\211028AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\11\211101AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\11\211104AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\11\211108AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\11\211111AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\11\211115AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Albany_results\2021\11\211118AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2018\06\180610E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\02\190225E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\02\190226AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\03\190301M+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\03\190310E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\03\190312A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\03\190319EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\03\190322E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\03\190325E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\03\190326AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\03\190327A+.pbn
+  
+For a BAM event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\03\190329EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\03\190331E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\04\190402AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\04\190402E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\04\190408E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\04\190409AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\04\190409E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\04\190414E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\04\190415EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\04\190416AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\04\190416E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\04\190426M+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\04\190429E.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\04\190430AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\04\190430E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\05\190503M+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\05\190506E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\05\190507AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\05\190507E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\05\190513E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\05\190514AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\11\191112A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\12\191216E.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\12\191217AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\12\191217EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\12\191218AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\12\191220EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2019\12\191220MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2020\01\200128A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2020\01\200131EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2020\01\200131MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2020\03\200313M+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210706AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210706AB.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210707AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210709MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210712EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210713AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210713AB.json
+  
+For a BAM event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210713EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210714AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210716EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210716MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210718AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210720AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210720AB.json
+  
+For a BAM event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210720EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+  
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210723MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210727AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210727AB.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210728AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210730EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\07\210730MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210802EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210803AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210803AB.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210806EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210806MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210809EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210810AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+  
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210811AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210813EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210813MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210816EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210817AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+  
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210818AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210820EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210820MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210824AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+  
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210825AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210827EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210827MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\08\210830EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+  
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210901AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210903EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210903MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210906EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210907AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+  
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210908AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210910EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210910MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210913AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210913EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210914AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+  
+  
+For a BAM event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210914EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210915AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210916AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210917EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210917MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210919AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210920EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210921AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210921AB.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210922AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210924EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210924MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210927EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210928AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210928AB.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\09\210929AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211001EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211001MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211003AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211004EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211005AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211005AB.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211006AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211008EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211008MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211011EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211012AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211012AB.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211013AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211015EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211015MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211018EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211019AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211020AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211022EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211025AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211025EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211026AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211026AB.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211027AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211029EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\10\211029MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211101EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211102AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211102AB.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211103AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211105EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211105MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211106AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211107MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211109AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211109AB.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211112EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211112MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211115EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211116AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211116AB.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211117AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211119EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211119MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\Corvallis_results\2021\11\211121AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+  
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+  
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\NewDeal_results\2020\01\200127EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\NewDeal_results\2020\02\200210E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\NewDeal_results\2020\02\200217EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2010\08\100808A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2010\08\100811E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2010\08\100812AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2010\08\100819AA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2010\09\100908E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2010\09\100910E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2010\09\100922E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2010\10\101005E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2010\12\101223A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\02\110201A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\02\110221A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\02\110222E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\02\110223EA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\03\110317A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\03\110324A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\03\110325EBB.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\03\110329E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\04\110405E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\04\110407A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\04\110419A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\05\110503E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\05\110519A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\07\110712E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\08\110802A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\08\110823A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\09\110928E+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\11\111117A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating JSON file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\11\111117MA.json
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2011\12\111215A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2012\01\120108A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2012\02\120206A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2013\09\130923A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).
+--
+Creating PBN+ file: G:\Documents\bridge\albanycorvallisbridgeclub.org\game_scores\regression\results\2013\11\131126A+.pbn
+  
+For a pair event, you probably want to supply a hand record (DUP, PBN, or GIB).

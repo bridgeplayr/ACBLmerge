@@ -1,0 +1,52 @@
+/* Set position to relative (without shifting the div from its normal position) because
+   absolutely positioned elements (for the payoff matrix images and pair names) are positioned            relative to the first ancestor without static positioning (the normal positioning in the
+   flow with the document). Note z-index is important too. */
+.pm-div { z-index: 0; position: relative; }
+
+/* Help with print out (but only seems to be respected by IE */
+.pm-div { page-break-before: always; }
+
+/* z-order is very important: need image z-order to be less than .pm-div z-order
+   so that it picks up the mouse point events */
+.pm-img { z-index: -1; position: absolute; border-style: solid; border-width: 1px; }
+  
+
+.pm-y-name { 
+  position: absolute;
+  left: 0;
+  font-size: 90%;
+  /* A bit ugly. Firefox doesn't find the "Arial Narrow" font and so falls back to
+     Arial which get condensed because Firefox understands the font-stretch property.
+     Meanwhile, Chrome ignores font-stretch but understands "Arial Narrow". */
+  font-family: "Arial Narrow", Arial, Helvetica, sans-serif;
+  font-stretch: condensed;
+}
+.pm-x-name {
+  position: absolute;
+  font-size: 90%;
+  /* A bit ugly. See above. */
+  font-family: "Arial Narrow", Arial, Helvetica, sans-serif;
+  font-stretch: condensed;
+
+  /* Cover all main browsers */
+  transform:rotate(-90deg);
+  transform-origin: 0 0;
+  -moz-transform:rotate(-90deg);
+  -o-transform:rotate(-90deg);
+  /* For IE9, IE10 supports CSS3 transform: */
+  -ms-transform:rotate(-90deg);
+  -ms-transform-origin: 0 0;
+  /* Webkit does not yet support CSS3 transform: */
+  -webkit-transform:rotate(-90deg);
+  -webkit-transform-origin: 0 0;
+}
+
+#pm-tooltip {
+  font-family: verdana, sans-serif;
+  font-size: 80%;
+  /* z-order is very important: tooltip needs to be on top of image and div */
+  z-index: 1;
+  position: absolute; display:block; padding: 5px 5px 5px 5px; background: #00968d; color: #FFF;
+  border-radius: 7px; 
+  border-bottom-left-radius: 0px;
+}

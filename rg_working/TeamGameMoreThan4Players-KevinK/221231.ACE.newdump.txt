@@ -1,0 +1,1153 @@
+[
+   {
+      "filename" : "221231.ACE",
+      "ACBLscore_min_compatible_version" : "7.47",
+      "decode_format_version" : 4,
+      "ACBLscore_version" : "8.33",
+      "event" : [
+         {
+            "strat" : [
+               {
+                  "ribbon_color" : "",
+                  "event_m_factor" : 1,
+                  "max_mp" : 0,
+                  "letter" : "A",
+                  "first_overall_award" : 0,
+                  "session_m_factor" : 1,
+                  "ribbon_depth" : 0,
+                  "overall_award_depth" : 0,
+                  "pigmentation_breakdown" : {
+                     "section" : [
+                        {
+                           "type" : "B",
+                           "pct" : 100,
+                           "mp" : 1.5
+                        }
+                     ],
+                     "overall" : [
+                        {
+                           "mp" : 4,
+                           "type" : "B",
+                           "pct" : 100
+                        }
+                     ],
+                     "session" : [
+                        {
+                           "pct" : 100,
+                           "type" : "B",
+                           "mp" : 1.5
+                        }
+                     ]
+                  },
+                  "LM_eligibility" : "No Restriction",
+                  "table_basis" : 0,
+                  "mpt_factor" : 1,
+                  "club_pct_open_rating" : 100,
+                  "min_mp" : 0
+               },
+               {
+                  "letter" : "B",
+                  "max_mp" : 1000,
+                  "first_overall_award" : 0,
+                  "ribbon_color" : "",
+                  "event_m_factor" : 0.796875047915819,
+                  "LM_eligibility" : "No Restriction",
+                  "table_basis" : 0,
+                  "min_mp" : 0,
+                  "club_pct_open_rating" : 80,
+                  "mpt_factor" : 0.8,
+                  "session_m_factor" : 0.796875047915819,
+                  "pigmentation_breakdown" : {
+                     "section" : [
+                        {
+                           "mp" : 1.2,
+                           "pct" : 100,
+                           "type" : "B"
+                        }
+                     ],
+                     "overall" : [
+                        {
+                           "mp" : 3.2,
+                           "type" : "B",
+                           "pct" : 100
+                        }
+                     ],
+                     "session" : [
+                        {
+                           "mp" : 1.2,
+                           "type" : "B",
+                           "pct" : 100
+                        }
+                     ]
+                  },
+                  "overall_award_depth" : 0,
+                  "ribbon_depth" : 0
+               },
+               {
+                  "ribbon_color" : "",
+                  "event_m_factor" : 0.796875047915819,
+                  "letter" : "C",
+                  "max_mp" : 500,
+                  "first_overall_award" : 0,
+                  "session_m_factor" : 0.796875047915819,
+                  "overall_award_depth" : 0,
+                  "pigmentation_breakdown" : {
+                     "section" : [
+                        {
+                           "type" : "B",
+                           "pct" : 100,
+                           "mp" : 1.2
+                        }
+                     ],
+                     "overall" : [
+                        {
+                           "mp" : 3.2,
+                           "pct" : 100,
+                           "type" : "B"
+                        }
+                     ],
+                     "session" : [
+                        {
+                           "type" : "B",
+                           "pct" : 100,
+                           "mp" : 1.2
+                        }
+                     ]
+                  },
+                  "ribbon_depth" : 0,
+                  "table_basis" : 0,
+                  "LM_eligibility" : "No Restriction",
+                  "min_mp" : 0,
+                  "club_pct_open_rating" : 80,
+                  "mpt_factor" : 0.8
+               }
+            ],
+            "sanction" : "",
+            "event_type_id" : 1,
+            "section" : {
+               "A" : {
+                  "nteams" : 5,
+                  "maximum_score" : 4,
+                  "roverdir" : "",
+                  "entry" : {
+                     "1" : {
+                        "rank" : [
+                           {
+                              "section_rank_high" : 0,
+                              "qual_flag" : 0,
+                              "overall_rank_high" : 3,
+                              "overall_rank_low" : 2,
+                              "rank" : 2,
+                              "section_rank_low" : 0
+                           },
+                           {
+                              "rank" : 1,
+                              "overall_rank_low" : 1,
+                              "section_rank_low" : 0,
+                              "overall_rank_high" : 2,
+                              "qual_flag" : 0,
+                              "section_rank_high" : 0
+                           }
+                        ],
+                        "eligibility" : 0,
+                        "score_handicap" : 0,
+                        "score_unscaled" : 2,
+                        "score_carrover" : 0,
+                        "score_final" : 2.25,
+                        "award" : {
+                           "current" : [
+                              [
+                                 0.18,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ],
+                           "previous" : [],
+                           "total" : [
+                              [
+                                 0.33,
+                                 "B",
+                                 "OA",
+                                 11
+                              ]
+                           ]
+                        },
+                        "mp_average" : 939,
+                        "player" : [
+                           {
+                              "lname" : "Canoy",
+                              "pnum" : "L109941",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.33,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ]
+                              },
+                              "acbl_rank_letter" : "I",
+                              "fname" : "C",
+                              "country" : "US",
+                              "acbl_rank" : "Silver Life Master",
+                              "state" : "OR",
+                              "mp_total" : 1087,
+                              "matches_played" : 4,
+                              "city" : "Salem",
+                              "team_wins" : 2
+                           },
+                           {
+                              "lname" : "Canoy",
+                              "award" : {
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.33,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ],
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "pnum" : "N922313",
+                              "acbl_rank_letter" : "J",
+                              "country" : "US",
+                              "fname" : "D",
+                              "acbl_rank" : "Ruby Life Master",
+                              "state" : "OR",
+                              "mp_total" : 2063,
+                              "city" : "Salem",
+                              "matches_played" : 4,
+                              "team_wins" : 2
+                           },
+                           {
+                              "lname" : "Hibler",
+                              "award" : {
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.33,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ],
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "acbl_rank_letter" : "C",
+                              "pnum" : "3927520",
+                              "country" : "US",
+                              "fname" : "B (Jeanne)",
+                              "acbl_rank" : "Sectional Master",
+                              "state" : "OR",
+                              "mp_total" : 290,
+                              "city" : "Salem",
+                              "matches_played" : 4,
+                              "team_wins" : 2
+                           },
+                           {
+                              "mp_total" : 316,
+                              "matches_played" : 4,
+                              "city" : "Salem",
+                              "team_wins" : 2,
+                              "lname" : "Hibler",
+                              "acbl_rank_letter" : "C",
+                              "award" : {
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.33,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ],
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "pnum" : "3927547",
+                              "fname" : "Ross",
+                              "country" : "US",
+                              "acbl_rank" : "Sectional Master",
+                              "state" : "OR"
+                           }
+                        ],
+                        "pct" : 0,
+                        "nboards" : 0,
+                        "score_session" : 2.25,
+                        "score_adjustment" : 0,
+                        "strat_num" : 2
+                     },
+                     "5" : {
+                        "player" : [
+                           {
+                              "mp_total" : 149,
+                              "team_wins" : 1,
+                              "matches_played" : 2,
+                              "city" : "McMinnville",
+                              "acbl_rank_letter" : "A",
+                              "award" : {
+                                 "total" : [
+                                    [
+                                       0.25,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "current" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "pnum" : "7396228",
+                              "lname" : "Drew",
+                              "state" : "OR",
+                              "acbl_rank" : "Junior Master",
+                              "fname" : "Allison",
+                              "country" : "US"
+                           },
+                           {
+                              "state" : "OR",
+                              "acbl_rank" : "Sapphire Life Master",
+                              "fname" : "Steven",
+                              "country" : "US",
+                              "acbl_rank_letter" : "L",
+                              "award" : {
+                                 "total" : [
+                                    [
+                                       0.25,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "current" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "pnum" : "O910335",
+                              "lname" : "Drew",
+                              "team_wins" : 1,
+                              "city" : "McMinnville",
+                              "matches_played" : 2,
+                              "mp_total" : 5582
+                           },
+                           {
+                              "team_wins" : 2,
+                              "matches_played" : 3,
+                              "city" : "Salem",
+                              "mp_total" : 420,
+                              "fname" : "Jean-Pierre",
+                              "country" : "US",
+                              "state" : "OR",
+                              "acbl_rank" : "Regional Master",
+                              "pnum" : "3575624",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.38,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ]
+                              },
+                              "acbl_rank_letter" : "D",
+                              "lname" : "Perchellet"
+                           },
+                           {
+                              "fname" : "Michael",
+                              "country" : "  ",
+                              "state" : "  ",
+                              "acbl_rank" : "Rookie",
+                              "pnum" : "1130862",
+                              "award" : {
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.38,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ],
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "acbl_rank_letter" : " ",
+                              "lname" : "Keeney",
+                              "team_wins" : 2,
+                              "matches_played" : 3,
+                              "city" : "",
+                              "mp_total" : 542
+                           },
+                           {
+                              "lname" : "Pitt",
+                              "award" : {
+                                 "total" : [
+                                    [
+                                       0.38,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "current" : [
+                                    [
+                                       0.27,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "acbl_rank_letter" : "G",
+                              "pnum" : "K211548",
+                              "acbl_rank" : "Life Master",
+                              "state" : "OR",
+                              "country" : "US",
+                              "fname" : "Donald",
+                              "mp_total" : 786,
+                              "city" : "Salem",
+                              "matches_played" : 3,
+                              "team_wins" : 3
+                           },
+                           {
+                              "state" : "OR",
+                              "acbl_rank" : "Bronze Life Master",
+                              "country" : "US",
+                              "fname" : "Ellie",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.27,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.38,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ]
+                              },
+                              "pnum" : "M549716",
+                              "acbl_rank_letter" : "H",
+                              "lname" : "Hall-Pitzer",
+                              "team_wins" : 3,
+                              "matches_played" : 3,
+                              "city" : "Keizer",
+                              "mp_total" : 1143
+                           }
+                        ],
+                        "mp_average" : 1437,
+                        "award" : {
+                           "current" : [
+                              [
+                                 0.27,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ],
+                           "previous" : [],
+                           "total" : [
+                              [
+                                 0.5,
+                                 "B",
+                                 "OA",
+                                 11
+                              ]
+                           ]
+                        },
+                        "score_final" : 2.75,
+                        "score_session" : 2.75,
+                        "strat_num" : 1,
+                        "score_adjustment" : 0,
+                        "nboards" : 0,
+                        "pct" : 0,
+                        "eligibility" : 0,
+                        "rank" : [
+                           {
+                              "section_rank_high" : 0,
+                              "qual_flag" : 0,
+                              "overall_rank_high" : 0,
+                              "rank" : 1,
+                              "section_rank_low" : 0,
+                              "overall_rank_low" : 1
+                           }
+                        ],
+                        "score_unscaled" : 3,
+                        "score_handicap" : 0,
+                        "score_carrover" : 0
+                     },
+                     "4" : {
+                        "score_handicap" : 0,
+                        "score_unscaled" : 1,
+                        "score_carrover" : 0,
+                        "eligibility" : 0,
+                        "rank" : [
+                           {
+                              "section_rank_high" : 0,
+                              "qual_flag" : 0,
+                              "overall_rank_high" : 0,
+                              "overall_rank_low" : 0,
+                              "rank" : 5,
+                              "section_rank_low" : 0
+                           },
+                           {
+                              "qual_flag" : 0,
+                              "rank" : 4,
+                              "section_rank_low" : 0,
+                              "overall_rank_low" : 0,
+                              "overall_rank_high" : 0,
+                              "section_rank_high" : 0
+                           }
+                        ],
+                        "score_session" : 1,
+                        "score_adjustment" : 0,
+                        "strat_num" : 2,
+                        "nboards" : 0,
+                        "pct" : 0,
+                        "player" : [
+                           {
+                              "acbl_rank" : "Ruby Life Master",
+                              "state" : "OR",
+                              "fname" : "Judy",
+                              "country" : "US",
+                              "lname" : "Lathrop",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "total" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : []
+                              },
+                              "pnum" : "M363728",
+                              "acbl_rank_letter" : "J",
+                              "city" : "Salem",
+                              "matches_played" : 4,
+                              "team_wins" : 1,
+                              "mp_total" : 1778
+                           },
+                           {
+                              "team_wins" : 1,
+                              "city" : "Salem",
+                              "matches_played" : 4,
+                              "mp_total" : 903,
+                              "state" : "OR",
+                              "acbl_rank" : "Bronze Life Master",
+                              "country" : "US",
+                              "fname" : "Don",
+                              "award" : {
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "current" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "pnum" : "Q810206",
+                              "acbl_rank_letter" : "H",
+                              "lname" : "Brockhaus"
+                           },
+                           {
+                              "state" : "US",
+                              "acbl_rank" : "Sectional Master",
+                              "country" : "US",
+                              "fname" : "Hayward D (Doug)",
+                              "pnum" : "5876125",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "acbl_rank_letter" : "C",
+                              "lname" : "Reed",
+                              "team_wins" : 1,
+                              "city" : "Salem",
+                              "matches_played" : 4,
+                              "mp_total" : 166
+                           },
+                           {
+                              "mp_total" : 166,
+                              "matches_played" : 4,
+                              "city" : "Salem",
+                              "team_wins" : 1,
+                              "lname" : "Crooch",
+                              "award" : {
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "current" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "acbl_rank_letter" : "C",
+                              "pnum" : "5876141",
+                              "acbl_rank" : "Sectional Master",
+                              "state" : "OR",
+                              "country" : "US",
+                              "fname" : "Karen"
+                           }
+                        ],
+                        "mp_average" : 753,
+                        "score_final" : 1,
+                        "award" : {
+                           "current" : [
+                              [
+                                 0.09,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ],
+                           "total" : [
+                              [
+                                 0.09,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ],
+                           "previous" : []
+                        }
+                     },
+                     "2" : {
+                        "eligibility" : 0,
+                        "rank" : [
+                           {
+                              "qual_flag" : 0,
+                              "rank" : 3,
+                              "overall_rank_low" : 2,
+                              "section_rank_low" : 0,
+                              "overall_rank_high" : 3,
+                              "section_rank_high" : 0
+                           },
+                           {
+                              "qual_flag" : 0,
+                              "overall_rank_high" : 2,
+                              "rank" : 2,
+                              "overall_rank_low" : 1,
+                              "section_rank_low" : 0,
+                              "section_rank_high" : 0
+                           }
+                        ],
+                        "score_handicap" : 0,
+                        "score_carrover" : 0,
+                        "score_unscaled" : 2,
+                        "player" : [
+                           {
+                              "acbl_rank" : "Bronze Life Master",
+                              "state" : "OR",
+                              "fname" : "Christy",
+                              "country" : "US",
+                              "lname" : "Wiegel",
+                              "award" : {
+                                 "total" : [
+                                    [
+                                       0.33,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "acbl_rank_letter" : "H",
+                              "pnum" : "O361846",
+                              "city" : "Dallas",
+                              "matches_played" : 4,
+                              "team_wins" : 2,
+                              "mp_total" : 808
+                           },
+                           {
+                              "team_wins" : 2,
+                              "city" : "Dallas",
+                              "matches_played" : 4,
+                              "mp_total" : 916,
+                              "fname" : "Jeff",
+                              "country" : "US",
+                              "state" : "OR",
+                              "acbl_rank" : "Bronze Life Master",
+                              "acbl_rank_letter" : "H",
+                              "award" : {
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.33,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ],
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "pnum" : "6361854",
+                              "lname" : "Wiegel"
+                           },
+                           {
+                              "matches_played" : 4,
+                              "city" : "Salem",
+                              "team_wins" : 2,
+                              "mp_total" : 947,
+                              "acbl_rank" : "Bronze Life Master",
+                              "state" : "OR",
+                              "country" : "US",
+                              "fname" : "Shirley",
+                              "lname" : "Scofield",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "total" : [
+                                    [
+                                       0.33,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ],
+                                 "previous" : []
+                              },
+                              "pnum" : "Q811660",
+                              "acbl_rank_letter" : "H"
+                           },
+                           {
+                              "state" : "OR",
+                              "acbl_rank" : "Bronze Life Master",
+                              "fname" : "Judith",
+                              "country" : "US",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "total" : [
+                                    [
+                                       0.33,
+                                       "B",
+                                       "OA",
+                                       11
+                                    ]
+                                 ],
+                                 "previous" : []
+                              },
+                              "pnum" : "K605090",
+                              "acbl_rank_letter" : "H",
+                              "lname" : "Kleen",
+                              "team_wins" : 2,
+                              "city" : "Salem",
+                              "matches_played" : 4,
+                              "mp_total" : 793
+                           }
+                        ],
+                        "mp_average" : 866,
+                        "score_final" : 2.25,
+                        "award" : {
+                           "current" : [
+                              [
+                                 0.18,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ],
+                           "previous" : [],
+                           "total" : [
+                              [
+                                 0.33,
+                                 "B",
+                                 "OA",
+                                 11
+                              ]
+                           ]
+                        },
+                        "score_session" : 2.25,
+                        "strat_num" : 2,
+                        "score_adjustment" : 0,
+                        "nboards" : 0,
+                        "pct" : 0
+                     },
+                     "3" : {
+                        "score_handicap" : 0,
+                        "score_carrover" : 0,
+                        "score_unscaled" : 2,
+                        "eligibility" : 0,
+                        "rank" : [
+                           {
+                              "overall_rank_high" : 0,
+                              "overall_rank_low" : 0,
+                              "rank" : 4,
+                              "section_rank_low" : 0,
+                              "qual_flag" : 0,
+                              "section_rank_high" : 0
+                           },
+                           {
+                              "overall_rank_high" : 0,
+                              "overall_rank_low" : 0,
+                              "rank" : 3,
+                              "section_rank_low" : 0,
+                              "qual_flag" : 0,
+                              "section_rank_high" : 0
+                           }
+                        ],
+                        "pct" : 0,
+                        "strat_num" : 2,
+                        "score_session" : 1.75,
+                        "score_adjustment" : 0,
+                        "nboards" : 0,
+                        "mp_average" : 633,
+                        "award" : {
+                           "total" : [
+                              [
+                                 0.18,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ],
+                           "previous" : [],
+                           "current" : [
+                              [
+                                 0.18,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ]
+                        },
+                        "score_final" : 1.75,
+                        "player" : [
+                           {
+                              "mp_total" : 274,
+                              "matches_played" : 4,
+                              "city" : "McMinnville",
+                              "team_wins" : 2,
+                              "lname" : "Fagan",
+                              "award" : {
+                                 "total" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "pnum" : "1354183",
+                              "acbl_rank_letter" : "B",
+                              "country" : "US",
+                              "fname" : "P Michael",
+                              "acbl_rank" : "Club Master",
+                              "state" : "OR"
+                           },
+                           {
+                              "mp_total" : 1711,
+                              "team_wins" : 2,
+                              "matches_played" : 4,
+                              "city" : "Monmouth",
+                              "award" : {
+                                 "total" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "acbl_rank_letter" : "I",
+                              "pnum" : "M934180",
+                              "lname" : "Kacmarynski",
+                              "state" : "OR",
+                              "acbl_rank" : "Silver Life Master",
+                              "country" : "US",
+                              "fname" : "Kevin"
+                           },
+                           {
+                              "mp_total" : 294,
+                              "matches_played" : 4,
+                              "city" : "Salem",
+                              "team_wins" : 2,
+                              "lname" : "Gille",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "total" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : []
+                              },
+                              "acbl_rank_letter" : "C",
+                              "pnum" : "9052496",
+                              "fname" : "William",
+                              "country" : "US",
+                              "acbl_rank" : "Sectional Master",
+                              "state" : "OR"
+                           },
+                           {
+                              "mp_total" : 252,
+                              "team_wins" : 2,
+                              "city" : "Salem",
+                              "matches_played" : 4,
+                              "acbl_rank_letter" : "C",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "total" : [
+                                    [
+                                       0.18,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : []
+                              },
+                              "pnum" : "9050353",
+                              "lname" : "Naemura",
+                              "country" : "  ",
+                              "fname" : "Laurie",
+                              "state" : "OR",
+                              "acbl_rank" : "Sectional Master"
+                           }
+                        ]
+                     }
+                  },
+                  "is_scored" : 1,
+                  "letter" : "A",
+                  "has_overall_rankings" : 1,
+                  "rounds" : 4,
+                  "has_quals" : 0,
+                  "match_award" : 0.09,
+                  "ntables" : 5,
+                  "is_bam" : 0,
+                  "boards_per_round" : 6,
+                  "modification_timestamp" : "2022-12-31T21:54:18"
+               }
+            },
+            "event_name" : "Saturday Evening Pairs",
+            "event_scoring_id" : 6,
+            "game_sanction_fee" : 0,
+            "mp_rating" : {
+               "s-factor" : 0,
+               "p-factor" : 1,
+               "t-factor" : 1
+            },
+            "rating" : "Club Masterpoint",
+            "mp_award_revision_num" : 14,
+            "date" : "December 31, 2022",
+            "session_name" : "Saturday Eve",
+            "club" : "Salem Bridge Club",
+            "final_session_flag" : 1,
+            "charity_table_sanction_fee" : 0,
+            "qual_event_code" : "",
+            "modification_timestamp" : "2022-12-31T21:54:18",
+            "nbrackets" : 0,
+            "consolation_flag" : 0,
+            "club_num" : "133876",
+            "event_code" : "",
+            "club_session_num" : 18,
+            "director" : "Kevin Kacmarynsk",
+            "rating_id" : 1,
+            "handicap_type_id" : 0,
+            "stratify_by_avg_flag" : 1,
+            "bracket_num" : 0,
+            "nsessions" : 1,
+            "local_charity" : "",
+            "hand_set" : "SHUFFLE",
+            "club_game_type" : "Open",
+            "nstrats" : 3,
+            "senior_event_flag" : 0,
+            "non_ACBL_flag" : 0,
+            "event_id" : 1,
+            "combining_and_ranking" : [
+               [
+                  [
+                     "A"
+                  ]
+               ]
+            ],
+            "event_scoring" : "Win/Loss",
+            "event_type" : "Teams",
+            "session_num" : 1,
+            "table_sanction_fee" : 1,
+            "tournament_flag" : 0
+         }
+      ],
+      "creation_timestamp" : "2022-12-31T19:13:58"
+   }
+]

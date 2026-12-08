@@ -1,0 +1,643 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+<title>Albany-Corvallis Bridge Club Home Page</title>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+
+<link rel="shortcut icon" href="images/icon2.ico">
+<link rel="stylesheet" href="w3css/w3.css">
+<link rel="stylesheet" href="css/acBridge.css">
+
+
+<style>
+
+<!---- SIDEBAR Control Styles    -->
+body {
+  font-family: "Times New Roman", Times, serif;
+}
+
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 5px;
+  background-color: white;
+}
+
+.sidenav a {
+  padding: 4px 4px 4px 4px;
+  transition: 0.3s;
+}
+
+.sidenav a:hover {
+  color: purple;
+   
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 5px;
+  margin-left: 5px;
+}
+
+#main {
+  transition: margin-left .5s;
+  padding: 16px;
+}
+
+@media screen and (max-height: 400px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+
+<!--  SIDEBAR MENU Styles -->
+.td1 {
+	border: 2px solid black;
+}
+table, th, td {
+  border: 1px solid black;
+}
+
+
+.tdcell0 {
+	border: 0px solid black;
+}
+
+.tdcell1 {
+	height: 160px;
+	text-align: left;
+	vertical-align: top;
+	border: 2px solid black;
+	padding: 6px;	
+}
+
+.tdcell3 {
+	text-align: left;
+	vertical-align: top;
+	padding: 6px;	
+}
+
+.tdcell4 {
+	height: 110px;
+	text-align: left;
+	vertical-align: middle;
+	padding: 18px;	
+}
+.club1 {
+    color: black;
+	font-size: 1.0em;
+	font-weight: bold;
+	text-align: left;
+	margin-left: 10px;
+	font-family: "Times New Roman", Times, serif;
+	text-decoration: none  !important;
+}
+.club2 {
+    color: black;
+	font-size: 0.8em;
+	text-align: left;
+	margin-left: 10px;
+	font-family: "Times New Roman", Times, serif;
+	text-decoration: none  !important;
+}
+
+.text12black {
+    color: black;
+	font-size: 1.2em;
+	font-weight: bold;
+	text-align: left;
+	margin-left: 10px;
+	font-family: "Times New Roman", Times, serif;
+	text-decoration: none  !important;
+}
+.text12red {
+    color: red;
+	font-size: 1.2em;
+	font-weight: bold;
+	text-align: left;
+	margin-left: 10px;
+	font-family: "Times New Roman", Times, serif;
+	text-decoration: none  !important;
+}
+
+.text3 {
+    color: black;
+	font-size: 1.1em;
+	font-weight: bold;
+	text-align: left;
+	margin-left: 10px;
+	font-family: "Times New Roman", Times, serif;
+	text-decoration: none;
+}
+.text4 {
+    color: black;
+	font-size: 0.9em;
+	font-weight: bold;
+	text-align: left;
+	margin-left: 10px;
+	font-family: "Times New Roman", Times, serif;
+	text-decoration: none;
+}
+
+.button2 {
+  font-size: 20px;
+  cursor: pointer;
+  text-align: center;
+  outline: none;
+  color: #fff;
+  background-color: green;
+  border: 2px solid black;
+  -moz-border-radius: 25px;
+  border-radius: 25px;
+  padding: 5px;
+
+}
+.bar1 {
+	text-align: left;
+	margin-left: 15px;
+}
+
+.left1 {
+    color: green;
+	font-size: 1.2em;
+	font-weight: bold;
+	text-align: left;
+	font-family: "Times New Roman", Times, serif;
+	text-decoration: none ;
+}
+.left2 {
+    color: green;
+	font-size: 1.1em;
+	font-weight: bold;
+	text-align: left;
+	font-family: "Times New Roman", Times, serif;
+	text-decoration: none;
+}
+.left3 {
+    color: green;
+	font-size: 1.0em;
+	font-weight: bold;
+	text-align: left;
+	font-family: "Times New Roman", Times, serif;
+	text-decoration: none;
+}	
+.left4 {
+    color: green;
+	font-size: 0.9em;
+	text-align: left;
+	font-family: "Times New Roman", Times, serif;
+	text-decoration: none;
+}	
+.left5 {
+    color: green;
+	font-size: 0.8em;
+	text-align: left;
+	font-family: "Times New Roman", Times, serif;
+	text-decoration: none;
+}
+
+.tdate1 {
+	font-family: Arial;
+	font-weight: bold;
+	text-align:center;
+	font-size:14px;
+	color:white;
+}
+.tdate2 {color:white;
+	font-family: Arial;
+	font-weight: bold;
+	text-align:center;
+	font-size:40px;
+	color:black;
+}
+.tdate3 {
+	font-family: Arial;
+	font-weight: bold;
+	text-align:center;
+	font-size:14px;
+	color:black;
+}
+
+.tdcellimg {
+	background-repeat: no-repeat;
+	background-position: center;
+	border: 0px;
+}
+
+
+
+.tooltip {
+  text-decoration:none;
+  position:relative;
+}
+ 
+.tooltip span {
+  display:none;
+  -moz-border-radius:6px;
+  -webkit-border-radius:6px;
+  border-radius:6px;
+  color:black;
+  background:white; 
+}
+ 
+.tooltip span img {
+  float:left;
+  margin:0px 8px 8px 0;
+}
+ 
+a.tooltip {outline:none; }
+a.tooltip strong {line-height:30px;}
+a.tooltip:hover {text-decoration:none;} 
+a.tooltip span {
+    z-index:10;display:none; padding:14px 20px;
+    margin-top:60px; margin-left:-160px;
+    width:300px; line-height:16px;
+}
+a.tooltip:hover span{
+    display:inline; position:absolute; 
+    border:2px solid #FFF;  color:#EEE;
+    background:#333 url(images/CBC1.png) repeat-x 0 0;
+}
+
+.callout {z-index:20;position:absolute;border:0;top:-14px;left:120px;}
+    
+/*CSS3 extras*/
+a.tooltip span
+{
+    border-radius:2px;        
+    box-shadow: 0px 0px 8px 4px #666;
+    /*opacity: 0.8;*/
+}
+
+
+</style>
+</head>
+
+<body onload="LoadDate()" background="images/backgrou.gif"> 
+
+<!---------------------------  SIDEBAR ------------------------------------------------------------------------------------------------------>
+<!---------------------------  SIDEBAR ------------------------------------------------------------------------------------------------------>
+<!---------------------------  SIDEBAR ------------------------------------------------------------------------------------------------------>
+
+<div id="mySidenav" class="sidenav"  >
+
+	<table>
+		<td class="tdcellimg" style="text-align: center; height: 131px; width: 170px; vertical-align: top;" background="images/CalendarOneDay.jpg">
+			<div class="tdate1" ;="" id="dow" style="padding-top: 8px;"></div>
+			<div class="tdate2 lh80" ;="" id="dom" style="padding-top: 24px;"></div>
+			<div class="tdate3" ;="" id="month" style="padding-top: 4px;"></div>
+			<br>
+		</td>
+	</table>
+	
+	<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>  
+  
+	<div class="left1"><a href="acHome.html" target="mainFrame">Welcome</a></div>
+	<div class="left1"><a href="http://www.mvobc.org" target="_blank">Mid-Valley Online</a></div>
+  	<div class="left1"><a href="acCalendar.php" target="mainFrame">Calendar/Results</a></div>
+	<div class="left1"><a href="acClubLocations.html" target="mainFrame">Club Locations</a></div>
+	<div class="left1"><a href="acGameSchedules.html" target="mainFrame">Game Schedules</a></div>
+	<div class="left1"><a href="acAboutUs.html" target="mainFrame">About Us</a></div>
+	<img class="bar1" alt="" src="images/GreenBarSmall.png">			
+	<div class="left2"><a href="acClasses.html" target="mainFrame">Classes &amp; Lessons</a></div>
+	<div class="left2"><a href="acClubBusiness.html" target="mainFrame">Club Business</a></div>
+	<div class="left2"><a href="acGallery.html" target="mainFrame">Gallery</a></div>
+	<div class="left2"><a href="acLibrary.html" target="mainFrame">Library &amp; Archives</a></div>
+	<img class="bar1" alt="" src="images/GreenBarSmall.png">			
+	<div class="left3"><a href="http://www.acbl.org" target="_blank">ACBL</a></div>
+	<div class="left3"><a href="http://www.acbld20.org" target="_blank">District 20</a></div>
+	<div class="left3"><a href="http://www.acbld20.org/trumpet/trumpet.html" target="_blank">D20 Trumpet</a></div>
+	<div class="left3"><a href="http://www.emeraldbridgeclub.net" target="_blank">Emerald Bridge Club</a></div>
+	<div class="left3"><a href="http://www.salembridgeclub.org" target="_blank">Salem Bridge Club</a></div>
+	<div class="left3"><a href="http://www.unit572.org/newport-bridge-club.html" target="_blank">Newport Bridge Club</a></div>
+	<div class="left3"><a href="https://www.bridgewebs.com/aceofclubs" target="_blank">Ace of Clubs</a></div>
+</div>
+
+
+
+<!---------------------------  MAIN ------------------------------------------------------------------------------------------------------>
+<!---------------------------  MAIN ------------------------------------------------------------------------------------------------------>
+<!---------------------------  MAIN ------------------------------------------------------------------------------------------------------>
+
+<div id="main">
+
+	<div id="SidebarBtn" style="font-size:12px;cursor:pointer" onclick="openNav()">&#9776; open sidebar</div>	
+	
+	<br>
+
+	
+	<table align="center" width="100%">
+	<tr>
+		<td style="text-align: center;" width="10%">
+		<a href="http://www.acbl.org2"><img src="images/ACBLlogo2.png"></a>
+		</td>
+		
+		<td style="text-align: center;" width="80%">
+		<a href=#><img src="images/ACBCheader.png"></a>
+		</td>
+		
+		<td class="tdcell2" style="vertical-align: middle;" width="10%">
+				<a class="weatherwidget-io" border1="" href="https://forecast7.com/en/44d56n123d26/corvallis/?unit=us" data-label_1="CORVALLIS" data-label_2="WEATHER" data-mode="Current" data-theme="original">CORVALLIS WEATHER</a>
+				<script>
+				!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src='https://weatherwidget.io/js/widget.min.js';fjs.parentNode.insertBefore(js,fjs);}}(document,'script','weatherwidget-io-js');
+				</script>
+		</td>
+
+	</tr>
+	
+	<tr>
+		<td style="text-align: center;" width="10%"></td>
+		
+		<td style="text-align: center;" width="80%">
+		<table>
+			<td style="text-align: center;" width="15%">
+			</td>
+			
+			<td style="text-align: center;" width="20%">
+			<a href="https://www.visitcorvallis.com/account/benton-county-courthouse"><img src="images/ac1x.png"></a>
+			</td>
+			
+			<td style="text-align: center;" width="5%">
+			</td>
+			
+			<td style="text-align: center;" width="20%">
+			<a href="http://willamette-riverkeeper.org/basicsfacts"><img src="images/ac2x.png"></a>
+			</td>
+			
+			<td style="text-align: center;" width="5%">
+			</td>
+			
+			<td style="text-align: center;" width="20%">
+			<a href="https://albanycarousel.com/"><img src="images/ac3x.png"></a>
+			</td>
+			
+			<td style="text-align: center;" width="15%">
+			</td>
+						
+		</table>
+		
+		</td>
+		
+		<td style="text-align: center;" width="10%"></td>
+	</tr>
+	
+	<tr>
+		<td style="text-align: center;" width="10%"></td>
+		
+		<td style="text-align: center;" width="80%">
+		<table>
+			<td style="text-align: center;" width="15%">
+			
+			
+			<a href="#" class="tooltip">
+			<img src="images/ABC1.png" />
+			<span>
+			<!---  <img class="callout" src="images/ACBLlogo2.png" />  -->
+			<img src="images/Unit477logo-small2.png" style="float:right;" />  
+			<strong>CSS only Tooltip</strong><br />
+			</span>
+			</a>
+			</td>
+			
+			<td class="td1" bgcolor="#9effbe" width="20%">
+						<div class="club1">Corvallis Bridge Club</div>
+						<div class="club2bold">Kings Circle Shopping Center</div>
+						<div class="club2"><a href="acClubLocations.html" target="mainFrame">(click for address and map)</a></div>
+						
+						<div style="text-align: center; color: red;"><span style="font-weight: bold;">OPEN!</span></div>
+	
+					</td>
+			
+			<td style="text-align: center;" width="5%">
+			</td>
+			
+			<td class="td1" bgcolor="#aafff6" width="20%">
+						<div class="club1">New Deal Bridge Club</div>
+						<div class="club2bold">Korvis Building</div>
+						<div class="club2"><a href="acClubLocations.html" target="mainFrame">(click for address and map)</a></div>
+						<div class="club3" style="color: red; font-weight: bold;">OPEN!</div>
+					</td>
+			</td>
+			
+			<td style="text-align: center;" width="5%">
+			</td>
+			
+			<td class="td1
+			" bgcolor="#b2c3ff" width="20%">
+						<div class="club1">Albany Bridge Club</div>
+						<div class="club2bold">Two Rivers Market (upstairs)</div>
+						<div class="club2"><a href="acClubLocations.html" target="mainFrame">(click for address and map)</a></div>
+						<div class="club3" style="color: red; font-weight: bold;">OPEN!</div>
+					</td>
+			</td>
+			
+			<td style="text-align: center;" width="15%">
+			</td>
+						
+		</table>		
+		</td>
+		
+		<td style="text-align: center;" width="10%"></td>
+	</tr>
+	
+	</table>
+
+	
+	<table align="center" width="100%">
+		<tbody>
+		<tr>
+			<td style="vertical-align: top; text-align: center;" colspan="1" rowspan="3" width="10%">
+				<br>
+				<a href="http://www.acbl.org2"><img src="images/ACBLlogo2.png"></a>
+				<br>
+				<br>
+				<a href="AboutUs.html"><img src="images/Unit477logo-small2.png"></a>
+				<br>
+				<br>
+				<br>
+				<br>
+				<a href="http://www.acbridge.org/findresults.php">
+				<!--- class="border1"  -->
+				<img class="border1" title="Click here to get results of our latest game" src="http://www.acbridge2.com/images/LatestResults.png" alt="">
+				</a>
+			</td>
+			
+			<td style="text-align: center;" width="80%">
+				<img src="images/ACBCheader.png">
+			</td>
+			<td style="text-align: center;" width="10%"></td>
+			
+			<td><img alt="" src="ac1x.png"  width="20%" <img alt="" ></td>
+			
+			<td style="text-align: center;" width="10%"></td>
+			
+			<td><img alt="" src="ac2x.png"  width="20%" <img alt="" ></td>
+			
+			<td style="text-align: center;" width="10%"></td>
+			
+			<td><img alt="" src="ac3x.png"  width="20%" <img alt="" ></td>
+			
+			<td style="text-align: center;" width="10%"></td>
+			<td colspan="1" rowspan="2" class="tdcell2" style="vertical-align: middle;" width="10%">
+				<a class="weatherwidget-io" border1="" href="https://forecast7.com/en/44d56n123d26/corvallis/?unit=us" data-label_1="CORVALLIS" data-label_2="WEATHER" data-mode="Current" data-theme="original">CORVALLIS WEATHER</a>
+				<script>
+				!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src='https://weatherwidget.io/js/widget.min.js';fjs.parentNode.insertBefore(js,fjs);}}(document,'script','weatherwidget-io-js');
+				</script>
+				<br>
+				<a href="acBridgemates.html">
+				<img class="border1" title="Click here to read our newsletter" style="vertical-align: bottom;" src="http://www.acbridge2.com/images/Hello1.jpg" alt="">
+				</a>
+			</td>
+		</tr>
+			
+		<tr>		
+			
+			<!---
+			<td style="text-align: center;" width="80%">				
+				<!--- height="192px" width="1029px"  -->
+				<!--
+				<img alt="" src="images/AlbanyCorvallis.png" usemap="#acmap" height="144" width="758">
+				<map name="acmap"><area shape="rect" coords="10, 10,240,134" alt="" title="Benton County Court House" href="https://www.visitcorvallis.com/account/benton-county-courthouse"><area shape="rect" coords="270,10,480,134" alt="" title="Willamette River" href="http://willamette-riverkeeper.org/basicsfacts"><area shape="rect" coords="520,10,738,134" alt="" title="Albany Carousel" href="https://albanycarousel.com/						
+				</map>				
+			</td>	
+			-->
+		</tr>
+		
+		<tr>			
+			<td width="80%">
+				<table style="width: 1145px; height: 132px;">
+				<tbody>
+				<tr>
+					<td width="10%">
+					<br>
+					</td>
+					
+					<td style="vertical-align: top;">&nbsp; <br>
+					</td>
+					
+					<td class="td1" bgcolor="#9effbe" width="20%">
+						<div class="club1">Corvallis Bridge Club</div>
+						<div class="club2bold">Kings Circle Shopping Center</div>
+						<div class="club2"><a href="acClubLocations.html" target="mainFrame">(click for address and map)</a></div>
+						
+						<div style="text-align: center; color: red;"><span style="font-weight: bold;">OPEN!</span></div>
+	
+					</td>
+					<td style="vertical-align: top;">&nbsp;&nbsp; <br>
+					
+					</td>
+
+					<td class="td1" bgcolor="#aafff6" width="20%">
+						<div class="club1">New Deal Bridge Club</div>
+						<div class="club2bold">Korvis Building</div>
+						<div class="club2"><a href="acClubLocations.html" target="mainFrame">(click for address and map)</a></div>
+						<div class="club3" style="color: red; font-weight: bold;">OPEN!</div>
+					</td>
+					
+					<td style="vertical-align: top;">&nbsp; <br>
+					</td>
+					
+					<td class="td1" bgcolor="#b2c3ff" width="20%">
+						<div class="club1">Albany Bridge Club</div>
+						<div class="club2bold">Two Rivers Market (upstairs)</div>
+						<div class="club2"><a href="acClubLocations.html" target="mainFrame">(click for address and map)</a></div>
+						<div class="club3" style="color: red; font-weight: bold;">OPEN!</div>
+					</td>
+					
+					<td width="10%">
+						<br>
+					</td>
+				</tr>
+					
+				</tbody>
+				</table>
+			</td>			
+		</tr>		
+		</tbody>
+	</table>
+	
+
+</div>
+
+
+
+
+<!---------------------------  END MAIN ------------------------------------------------------------------------------------------------------>
+<!---------------------------  END MAIN ------------------------------------------------------------------------------------------------------>
+<!---------------------------  END MAIN ------------------------------------------------------------------------------------------------------>
+
+
+<script>
+
+openNav();			// start with sidebar present
+HideSideBarButton();
+
+function LoadDate() {
+
+	// Day of Week
+	var d = new Date();
+	var days = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+    document.getElementById("dow").innerHTML = days[d.getDay()];
+	
+	// Day of Month
+	var dayofmonth = d.getDate();
+	document.getElementById("dom").innerHTML = dayofmonth;
+	
+	// Month
+	var month = new Array();
+	month[0] = "January";
+	month[1] = "February";
+	month[2] = "March";
+	month[3] = "April";
+	month[4] = "May";
+	month[5] = "June";
+	month[6] = "July";
+	month[7] = "August";
+	month[8] = "September";
+	month[9] = "October";
+	month[10] = "November";
+	month[11] = "December";
+	var n = month[d.getMonth()];
+	document.getElementById("month").innerHTML = n;
+}
+
+function openNav() {
+  document.getElementById("mySidenav").style.width = "160px";
+  document.getElementById("main").style.marginLeft = "160px";
+}
+
+function closeNav() {
+  ShowSideBarButton();
+  document.getElementById("mySidenav").style.width = "0";
+  document.getElementById("main").style.marginLeft= "0";
+}
+
+function HideSideBarButton() {
+  var x = document.getElementById("SidebarBtn");
+  x.style.display = "none";
+
+}
+
+function ShowSideBarButton() {
+  var x = document.getElementById("SidebarBtn");
+	x.style.display = "block";
+
+}
+
+
+</script>	 
+	 
+	 
+	 
+</body>
+</html>

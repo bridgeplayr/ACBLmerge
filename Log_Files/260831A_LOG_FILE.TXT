@@ -1,0 +1,36 @@
+Director's Aide Program (v5.55)   ©Firish SW LLC, 2024 
+Saturday, 05 December 2026 11:17:21
+Processing 260831A
+
+RUNNING RG.PL
+rg.pl Exit Code: 0
+
+RUNNING ACBLmerge
+ACBLmerge Exit Code: 0
+End ACBLmerge
+
+BACKING UP FILES
+End Backup
+
+UPLOADING FILES
+====================================================================================
+UPLOADING TO SERVER: Albany_results
+
+Uploading ACx file
+
+Uploading BWS file
+
+Uploading PDF file
+
+Uploading PBN file
+
+Uploading HTMA file
+
+Uploading TXTA file
+
+Uploading jsonA file
+End Upload
+
+SENDING LOG FILE
+
+PROCESSING COMPLETED

@@ -1,0 +1,91 @@
+"teams":{
+"1":{"players":["Pat Moore","Joyce Lilleberg"]},
+----added keys
+"player/pair/team":"1",
+"club":xxx,
+"GameId":xxx,
+"player1":"Pat Moore",
+"pnum1":"9149384",
+"Pat Moore":"{"player1":"Pat Moore","pnum1":"9149384","Award1":xxx,"Color1":xxx,"Award2":xxx,"Color2":xxx},
+"player2":"Joyce Lilleberg",
+"pnum2":"1321684",
+"Joyce Lilleberg":"{"player2":"Joyce Lilleberg","pnum2":"1321684","Award1":xxx,"Color1":xxx,"Award2":xxx,"Color2":xxx},
+"Award1":xxx,
+"Color1":xxx,
+"Award2":xxx,
+"Color2":xxx,
+----added keys
+
+"2":{"players":["Irva Neyhart","Sandra Allen"]},
+"3":{"players":["Gayanne Alexander","Allison Evans"]}
+"4":{"players":["Ann Mills","Gayle Peterson"]},
+},
+
+Db record looks like:
+GameId		club	player/pair/team player1 pnum1	player2	      pnum2 .. Flt Pct Score Award1	Color1
+210914AA	Corvallis 1	       Pat Moore 2173697 Joyce Lilleberg 2173654 ?	?	   ?	   0.09	 Blk
+
+Alt record looks like, where Awards are different:
+GameId		club	player/pair/team player1 pnum1	player2	      pnum2 .. Flt Pct Score Award1	Color1
+210914AA	Corvallis 1	       Pat Moore 2173697                         ?	?	   ?	   0.09	 Blk
+210914AA	Corvallis 1	                         Joyce Lilleberg 2173654 ?	?	   ?	   0.90	 Blk
+
+"teams":{
+"2":{"players":["Ellen Goodemoot","Delores Clark"]},
+"3":{"players":["Edna Funk","Ardi Berreth"]},
+"4":{"players":["Sandra Krantz","Marilee Fitzpatrick"]},
+"1":{"players":["Mary Fell","Ruby Miller"]
+}
+
+"players":{
+"Ellen Goodemoot":{"Award":"0.07","pnum":"2283042"},
+"Ardi Berreth":{"pnum":null,"Award":"0.11"},
+"Ruby Miller":{"Award":"0.18","pnum":"5782775"},
+"Sandra Krantz":{"Award":"0.07","pnum":"8838348"},
+"Marilee Fitzpatrick":{"Award":"0.07","pnum":"7386168"},
+"Delores Clark":{"pnum":"7507046","Award":"0.07"},
+"Edna Funk":{"pnum":"9527761","Award":"0.11"},
+"Mary Fell":{"pnum":"8659427","Award":"0.18"}
+}
+
+
+#Example from 211023.ACA ACBLgamedump.pl of a Swiss team game's Team entry:
+"1" : {
+      "strat_num" : 1,  #This means strat A, so your rank array has only 1 element.  A player has as many elements of rank array as the strat_num: 
+                  # 1=A, only rnkA award possible;  2=B, rnkA & rnkB awards possible  ;  3=C, rnkA & rnkB & rnkC awards possible
+      "rank" : [ { "qual_flag" : 0, "section_rank_high" : 0, "rank" : 4, "section_rank_low" : 0, "overall_rank_high" : 0, "overall_rank_low" : 0 } ],
+      "award" : {
+      	"current" : [ [ 0.03, "G", "SA", 1 ], [ 0.54, "B", "SA", 1 ] ],
+        "total" :   [ [ 0.03, "G", "SA", 1 ], [ 0.54, "B", "SA", 1 ] ], # 0.03 gold, strat A, 1->A(redundantly)
+        "previous" : [] },
+      "eligibility" : 0,
+      "mp_average" : 1158,
+      "score_handicap" : 0,
+      "nboards" : 0,
+      "score_adjustment" : 0,
+      "score_carrover" : 0,
+      "player" : [ { "db_key" : "\u0000\u0003b", 
+                     "acbl_rank_letter" : "G", 
+											"pnum" : "P369220", 
+											"country" : "US", 
+											"fname" : "Eileen", 
+											"acbl_rank" : "Life Master", 
+											"mp_total" : 2096, 
+											"award" : {
+                                 "current" : 	[ [ 0.03, "G", "SA", 1 ], [ 0.54, "B", "SA", 1 ] ],
+                                 "total" :    [ [ 0.03, "G", "SA", 1 ], [ 0.54, "B", "SA", 1 ] ],
+                                 "previous" : []
+                                },
+                      "team_wins" : 4,
+                      "city" : "Corvallis",
+                      "state" : "OR",
+                      "lname" : "Milligan"
+                      },
+                    ... # for 3 teammates
+                 ],
+      "pct" : 0,
+      "score_final" : 40,
+      "score_session" : 40,
+      "score_unscaled" : 3  --- N.B. this is REALLY the number of wins NOT "team_wins", which seems
+to vary from player to player on the same team!!
+    },

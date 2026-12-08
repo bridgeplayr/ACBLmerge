@@ -1,0 +1,192 @@
+15,18c15,18
+< #   - Results have been tested on Firefox 3-33, IE 7-11, Safari
+< #   3.1–5.17, and Chrome 4-38. Feedback on functionality under other
+< #   browsers would be appreciated. Very old browsers such as IE4 do not
+< #   support CSS and therefore will probably render the results poorly.
+---
+> #   - Results have been tested on Firefox 3-33, IE 7-11, Safari 3.1–5.17,
+> #     and Chrome 4-38. Feedback on functionality under other browsers would
+> #     be appreciated. Very old browsers such as IE4 do not support CSS and
+> #     therefore will probably render the results poorly.
+20,24c20,23
+< #   - This program produces "readable" HTML. The file size would be
+< #   smaller if all the white space were stripped. But the slightly
+< #   larger file size will usually not affect the page load time because
+< #   most modern browsers and web servers support transport compression
+< #   (e.g. gzip).
+---
+> #   - This program produces "readable" HTML. The file size would be smaller
+> #     if all the white space were stripped. But the slightly larger file
+> #     size will usually not affect the page load time because most modern
+> #     browsers and web servers support transport compression (e.g. gzip).
+26,27c25
+< #   - Feedback and bug reports should be sent to
+< #   software@lajollabridge.com
+---
+> #   - Feedback and bug reports should be sent to software@lajollabridge.com
+30c28
+< # 2.0RWG - 17-Nov-2021 - Added ETF to the recap js output array so
+---
+> # 2.0RWG - 21-Dec-2021 - Added ETF to the recap js output array so
+47c45,48
+< # word plus to the end of the file prefix.  E.g. 211029Aplus.pbn 
+---
+> # char + (plus) to the end of the file prefix.  E.g. 211029A+.pbn 
+> # - Corrected JSON fields for team games, including Home-Style pairs, 
+> # adding Pct, Score & Flt to teams hash, as well as adding Reason, Rnk123S/O 
+> # to players' hash.
+54,55c55,56
+< # 1.3.8RWG - 27-Apr-2018 - Added extra parameter 'isindy' in return argument 
+< # list for function boarddata to improve individual movement recap.  
+---
+> # 1.3.8RWG - 27-Apr-2018 - Added extra
+> # parameter 'isindy' in return argument list for function boarddata to improve individual movement recap.  
+338c339
+<   		($opt{'pbnfname+'} = $arg ) =~ s/\.pbn/plus.pbn/;
+---
+>   		($opt{'pbnfname+'} = $arg ) =~ s/\.pbn/\+.pbn/;
+611c612
+<   $opt{'pbnfname+'} = $hbname . 'plus' . '.pbn';
+---
+>   $opt{'pbnfname+'} = $hbname . '+' . '.pbn';
+649c650
+< my ($sections, $evt, $ppy, $br, $pbdata);
+---
+> my ($sections, $teaminfo, $evt, $ppy, $br, $pbdata);
+658c659
+<   ($errmsg, $evt, $pyteams, $pl, $pnn) = readACBLscoreTeams($opt{'resfname'});
+---
+>   ($errmsg, $teaminfo, $evt, $pyteams, $pl, $pnn) = readACBLscoreTeams($opt{'resfname'});
+904c905
+<   dmJSONteams($opt{'dmfname'}, $evt, $pyteams, $pl, $pnn, $fsdata) if  $gametype eq 'teams' || $gametype eq 'homestyle' ; 
+---
+>   dmJSONteams($opt{'dmfname'}, $teaminfo, $evt, $pyteams, $pl, $pnn, $fsdata) if  $gametype eq 'teams' || $gametype eq 'homestyle' ; 
+916c917
+<   	if (! $opt{'quiet'} ) { print STDERR "Creating PBN plus file: $opt{'pbnfname+'}\n"; } 
+---
+>   	if (! $opt{'quiet'} ) { print STDERR "Creating PBN+ file: $opt{'pbnfname+'}\n"; } 
+1440c1441
+<   my (%pyteams, $teamnum, %pl, $pyname, @pynames, $award, $awardmp, $pigm);
+---
+>   my (%teaminfo, %pyteams, $teamnum, %pl, $pyname, @pynames, $award, $awardmp, $pigm);
+1441a1443
+> 	my $Flt='A'; my $Wins=0; my $Score=''; my $RnkO1=''; my $RnkO2=''; my $RnkO3=''; #RWG
+1479a1482,1485
+> 		if ( $fline =~ /DIR>/ ) {
+>     	($evt{'director'}) = $fline =~ /DIR> ([^|]+)/;
+>     	$evt{'director'} =~ s/\s+$//
+>     }
+1512a1519,1526
+> 		if ( $fline =~ /PAIRS|TEAMS|PLAYERS>/ ) { # added RWG ver 2.1
+>       $evt{'nstrats'} = 1; $evt{'strats'} = 'A';
+>     }
+>     if ( $fline =~ /(PAIRS|TEAMS|PLAYERS) IN STRAT/ ) { # added RWG ver 2.1
+>       (undef, my $strattallies) = $fline =~ /(PAIRS|TEAMS|PLAYERS) IN STRAT\s*(\S+)/;
+>       $strattallies =~ s/=\d+\/?//g;
+>       $evt{'nstrats'} = length($strattallies); $evt{'strats'} = $strattallies;
+>     }
+1519c1533,1535
+<     if ( ($fline !~ /^- - - - / && $gametype eq 'teams') || ($fline !~ /^$/ and $gametype eq 'homestyle') ) { push @plines, $fline; next; }
+---
+>     if ( ($fline !~ /^- - - - / && $gametype eq 'teams') || ($fline !~ /^$/ and $gametype eq 'homestyle') ) { 
+> 			push @plines, $fline; next; 
+> 		}
+1539,1540c1555,1576
+<       my @namepos = $have_player_nums ? (12,52) : (4,36);
+<       $namepos[1] -= 9 if ! $evt{'final'};
+---
+>       my @namepos = $have_player_nums ? (12,52) : (4,36); # moved RWG ver 2.1
+>       $namepos[1] -= 9 if ! $evt{'final'}; # moved RWG ver 2.1
+> 
+>       # this line has teamnum, Flt, Wins, Score, Overall Rank A(-B-C if stratified), e.g.
+> #  4 Jane Lackey             0.14Gld|Nick Warden             0.14Gld|  C      4   |  67.00    1     1     1
+>       if ( substr($pline,0,3) =~ /\d+/ ) { # block modified RWG ver 2.1
+>         ($teamnum  = substr($pline,0,3)) =~ s/\s+//g;
+> 				my $Fltcol = $namepos[1]+32;
+> 				($Flt   = substr($pline,$Fltcol,5)) =~ s/\s+//g;
+> 				my $wincol = $namepos[1]+40;
+> 				($Wins  = substr($pline,$wincol,5))   =~ s/\s+//g;
+> 				my $Scorecol = $namepos[1]+46;
+> 				($Score = substr($pline,$Scorecol,8)) =~ s/\s+//g;
+> 				# ,------------------,            ,---------,
+> 				# |   Overall Rank   |  or just   | Overall | ?
+> 				# |   A     B     C  |            |   Rank  |
+> 				#  ------------------              --------- 
+> 				#  Club team games award only Overalls, not sectional awards.  Whew!
+> 				my $rnkscol = $namepos[1]+54; 
+> 				(my $rnkstring = substr($pline,$rnkscol)) =~ s/\./ /g; 
+> 				($RnkO1, $RnkO2, $RnkO3) = split(" ", $rnkstring);
+> 			}
+1543c1579
+<       # Strip whitespace from end of player's full name and deal with teams that
+---
+>       # Strip whitespace from end of players full name and deal with teams that
+1566c1602,1603
+<               if ( (my $ploc = index($award, '(')) != -1 ) {
+---
+> 							# not correctly parsing 'Reason', 'Score', 'Flt', 'Wins' - see above
+> 							# if ( (my $ploc = index($award, '(')) != -1 ) {
+1567a1605,1606
+> 								# not correctly parsing 'Reason', 'Score', 'Flt', 'Wins'
+> 								#'    Eileen Milligan         0.03Gld'|
+1569,1571c1608,1610
+<                 $pl{$pyname}{'Reason'} = substr($award, $ploc+1, -1);
+<                 $award = substr($award, 0, $ploc);
+<               }
+---
+> 								# $pl{$pyname}{'Reason'} = substr($award, $ploc+1, -1);
+> 								# $award = substr($award, 0, $ploc);
+> 								# }
+1598a1638,1644
+> 		$teaminfo{$teamnum}{'Flt'} = $Flt;
+> 		$teaminfo{$teamnum}{'Score'} = $Score;
+> 		$teaminfo{$teamnum}{'Wins'} = $Wins;
+> 		$teaminfo{$teamnum}{'RnkO1'} = $RnkO1;
+> 		$teaminfo{$teamnum}{'RnkO2'} = $RnkO2;
+> 		$teaminfo{$teamnum}{'RnkO3'} = $RnkO3;
+> 
+1603c1649
+<   return ('', \%evt, \%pyteams, \%pl, scalar(keys %pnn) ? \%pnn : undef);
+---
+>   return ('', \%teaminfo, \%evt, \%pyteams, \%pl, scalar(keys %pnn) ? \%pnn : undef);
+1806c1852
+< 				$mp_pct = sprintf ('%5.2f',100*$ns_mps/$top) unless ! defined $top or $top == 0 ;
+---
+> 				$mp_pct = sprintf ('%5.2f',100*$ns_mps/$top);
+1885c1931
+< 				print $fh "[ScorePercentage \"NS $mp_pct\"]\n" unless ! defined $top or $top == 0 ;
+---
+> 				print $fh "[ScorePercentage \"NS $mp_pct\"]\n";
+3655c3701
+< 			$bname =~ s/\.pbn/plus.pbn/;
+---
+> 			$bname =~ s/\.pbn/\+.pbn/;
+3956a4003
+> 				# $t1 = hex substr($dd,$j*4+1,1); $t2 = hex substr($dd,$j*4+3,1); # RWG2.1
+4841,4842d4887
+< 							#printf "\"%4s %s %3d\" %2d %d %d %d", $contract, $declarer,
+< 							#	$contractresult, $ddixorig, $ddixseat, $ddixseat % 2, $ETF;
+4889,4890c4934,4936
+<   if (scalar(@_) != 6) { die "function requires 6 arguments."; }
+<   my ($dmfname, $evt, $pyteams, $pl, $pnn, $fsdata) = @_;
+---
+> 	#if (scalar(@_) != 6) { die "function requires 6 arguments."; }
+>   if (scalar(@_) != 7) { die "function requires 7 arguments."; }
+>   my ($dmfname, $teaminfo, $evt, $pyteams, $pl, $pnn, $fsdata) = @_;
+4905c4951
+<   my $data = {'event' => $evt, 'teams' => \%pyteams2, 'players', $pl};
+---
+>   my $data = {'event' => $evt, 'teams' => \%pyteams2, 'teaminfo'=> $teaminfo, 'players', $pl};
+4966c5012
+<   my $jsfnamePairs  = $SCRIPTPATH . 'ACBLmergePairs.js'; # ETF try
+---
+>   my $jsfnamePairs  = $SCRIPTPATH . 'ACBLmergePairsWRound.js'; # ETF & round try
+5111c5157,5158
+<             $contract =~ s/ xx/**/; $contract =~ s/ x/*/;
+---
+>             $contract =~ s/ xx/**/; 
+> 						$contract =~ s/ x/*/;
+5137a5185,5187
+>       my $round = $bws->{$id}{$bnum}{$pair_num_ns}{'Round'};
+> 
+>       push @vals, dqjsesc($round); # RWG: $round is the last value; follows $lead

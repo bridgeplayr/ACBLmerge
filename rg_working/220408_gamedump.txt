@@ -1,0 +1,619 @@
+[
+   {
+      "filename" : "220408.ace",
+      "decode_format_version" : 4,
+      "event" : [
+         {
+            "game_sanction_fee" : 0,
+            "section" : {
+               "A" : {
+                  "nboards" : 0,
+                  "ntables" : 4,
+                  "entry" : {
+                     "4" : {
+                        "award" : {
+                           "total" : [
+                              [
+                                 0.27,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ],
+                           "previous" : [],
+                           "current" : [
+                              [
+                                 0.27,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ]
+                        },
+                        "score_session" : 53,
+                        "score_final" : 53,
+                        "player" : [
+                           {
+                              "acbl_rank_letter" : "I",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.27,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.27,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "city" : "Corvallis",
+                              "acbl_rank" : "Silver Life Master",
+                              "mp_total" : 4255,
+                              "team_wins" : 3,
+                              "lname" : "Garvin",
+                              "country" : "US",
+                              "pnum" : "P889224",
+                              "state" : "OR",
+                              "fname" : "Richard"
+                           },
+                           {
+                              "team_wins" : 3,
+                              "country" : "US",
+                              "lname" : "Milligan",
+                              "pnum" : "P369220",
+                              "state" : "OR",
+                              "fname" : "Eileen",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.27,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.27,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "acbl_rank_letter" : "G",
+                              "acbl_rank" : "Life Master",
+                              "city" : "Corvallis",
+                              "mp_total" : 2096
+                           }
+                        ],
+                        "pct" : 0,
+                        "score_unscaled" : 3,
+                        "score_handicap" : 0,
+                        "score_adjustment" : 0,
+                        "eligibility" : 0,
+                        "mp_average" : 3176,
+                        "strat_num" : 1,
+                        "rank" : [],
+                        "score_carrover" : 0,
+                        "nboards" : 0
+                     },
+                     "1" : {
+                        "player" : [
+                           {
+                              "state" : "OR",
+                              "fname" : "Mary",
+                              "team_wins" : 3,
+                              "country" : "  ",
+                              "lname" : "Marsh-King",
+                              "pnum" : "2173654",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "acbl_rank_letter" : " ",
+                              "city" : "Corvallis",
+                              "acbl_rank" : "Rookie",
+                              "mp_total" : 129
+                           },
+                           {
+                              "acbl_rank" : "Rookie",
+                              "city" : "Corvallis",
+                              "mp_total" : 95,
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "acbl_rank_letter" : " ",
+                              "state" : "OR",
+                              "fname" : "Mary",
+                              "pnum" : "5109523",
+                              "team_wins" : 3,
+                              "lname" : "Moore",
+                              "country" : "US"
+                           }
+                        ],
+                        "score_final" : 15,
+                        "score_session" : 15,
+                        "award" : {
+                           "current" : [
+                              [
+                                 0.09,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ],
+                           "previous" : [],
+                           "total" : [
+                              [
+                                 0.09,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ]
+                        },
+                        "rank" : [],
+                        "nboards" : 0,
+                        "score_carrover" : 0,
+                        "eligibility" : 0,
+                        "mp_average" : 112,
+                        "score_adjustment" : 0,
+                        "strat_num" : 1,
+                        "score_unscaled" : 1,
+                        "pct" : 0,
+                        "score_handicap" : 0
+                     },
+                     "3" : {
+                        "score_final" : 27,
+                        "player" : [
+                           {
+                              "fname" : "Pat",
+                              "state" : "OR",
+                              "pnum" : "R149384",
+                              "lname" : "Moore",
+                              "country" : "US",
+                              "team_wins" : 3,
+                              "mp_total" : 1997,
+                              "city" : "Corvallis",
+                              "acbl_rank" : "Bronze Life Master",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "total" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "acbl_rank_letter" : "H"
+                           },
+                           {
+                              "team_wins" : 3,
+                              "country" : "US",
+                              "lname" : "Boger",
+                              "pnum" : "O449360",
+                              "state" : "OR",
+                              "fname" : "Janice",
+                              "acbl_rank_letter" : "I",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "total" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : []
+                              },
+                              "city" : "Corvallis",
+                              "acbl_rank" : "Silver Life Master",
+                              "mp_total" : 1887
+                           }
+                        ],
+                        "score_session" : 27,
+                        "award" : {
+                           "previous" : [],
+                           "total" : [
+                              [
+                                 0.09,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ],
+                           "current" : [
+                              [
+                                 0.09,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ]
+                        },
+                        "nboards" : 0,
+                        "score_carrover" : 0,
+                        "rank" : [],
+                        "strat_num" : 1,
+                        "score_adjustment" : 0,
+                        "eligibility" : 0,
+                        "mp_average" : 1942,
+                        "score_handicap" : 0,
+                        "pct" : 0,
+                        "score_unscaled" : 1
+                     },
+                     "2" : {
+                        "award" : {
+                           "current" : [
+                              [
+                                 0.09,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ],
+                           "previous" : [],
+                           "total" : [
+                              [
+                                 0.09,
+                                 "B",
+                                 "SA",
+                                 1
+                              ]
+                           ]
+                        },
+                        "player" : [
+                           {
+                              "acbl_rank_letter" : " ",
+                              "award" : {
+                                 "total" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : [],
+                                 "current" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ]
+                              },
+                              "mp_total" : 231,
+                              "city" : "Corvallis",
+                              "acbl_rank" : "Rookie",
+                              "fname" : "Virginia",
+                              "state" : "OR",
+                              "country" : "US",
+                              "lname" : "Weis",
+                              "team_wins" : 3,
+                              "pnum" : "1782126"
+                           },
+                           {
+                              "acbl_rank_letter" : " ",
+                              "award" : {
+                                 "current" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "total" : [
+                                    [
+                                       0.09,
+                                       "B",
+                                       "SA",
+                                       1
+                                    ]
+                                 ],
+                                 "previous" : []
+                              },
+                              "acbl_rank" : "Rookie",
+                              "city" : "Corvallis",
+                              "mp_total" : 297,
+                              "state" : "  ",
+                              "fname" : "Richard",
+                              "team_wins" : 3,
+                              "country" : "  ",
+                              "lname" : "Turnbull",
+                              "pnum" : "3814246"
+                           }
+                        ],
+                        "score_final" : 25,
+                        "score_session" : 25,
+                        "eligibility" : 0,
+                        "mp_average" : 264,
+                        "score_adjustment" : 0,
+                        "strat_num" : 1,
+                        "pct" : 0,
+                        "score_unscaled" : 1,
+                        "score_handicap" : 0,
+                        "rank" : [],
+                        "nboards" : 0,
+                        "score_carrover" : 0
+                     }
+                  },
+                  "maximum_score" : 60,
+                  "roverdir" : "",
+                  "board_top" : 0,
+                  "is_scored" : 1,
+                  "movement_type" : "Mitchell",
+                  "has_overall_rankings" : 0,
+                  "has_quals" : 0,
+                  "matches" : {
+                     "4" : [
+                        {
+                           "IMPs" : 9,
+                           "vs_team" : 3,
+                           "VPs" : 14,
+                           "nboards" : 6,
+                           "wins" : 1,
+                           "round" : 1
+                        },
+                        {
+                           "nboards" : 6,
+                           "wins" : 1,
+                           "round" : 2,
+                           "IMPs" : 33,
+                           "vs_team" : 2,
+                           "VPs" : 20
+                        },
+                        {
+                           "VPs" : 19,
+                           "vs_team" : 1,
+                           "IMPs" : 24,
+                           "round" : 3,
+                           "wins" : 1,
+                           "nboards" : 6
+                        }
+                     ],
+                     "1" : [
+                        {
+                           "vs_team" : 2,
+                           "IMPs" : 9,
+                           "VPs" : 14,
+                           "wins" : 1,
+                           "nboards" : 6,
+                           "round" : 1
+                        },
+                        {
+                           "VPs" : 0,
+                           "vs_team" : 3,
+                           "IMPs" : -33,
+                           "round" : 2,
+                           "wins" : 0,
+                           "nboards" : 6
+                        },
+                        {
+                           "round" : 3,
+                           "wins" : 0,
+                           "nboards" : 6,
+                           "VPs" : 1,
+                           "vs_team" : 4,
+                           "IMPs" : -24
+                        }
+                     ],
+                     "2" : [
+                        {
+                           "IMPs" : -9,
+                           "vs_team" : 1,
+                           "VPs" : 6,
+                           "nboards" : 6,
+                           "wins" : 0,
+                           "round" : 1
+                        },
+                        {
+                           "vs_team" : 4,
+                           "IMPs" : -33,
+                           "VPs" : 0,
+                           "wins" : 0,
+                           "nboards" : 6,
+                           "round" : 2
+                        },
+                        {
+                           "nboards" : 6,
+                           "wins" : 1,
+                           "round" : 3,
+                           "vs_team" : 3,
+                           "IMPs" : 24,
+                           "VPs" : 19
+                        }
+                     ],
+                     "3" : [
+                        {
+                           "VPs" : 6,
+                           "IMPs" : -9,
+                           "vs_team" : 4,
+                           "round" : 1,
+                           "wins" : 0,
+                           "nboards" : 6
+                        },
+                        {
+                           "IMPs" : 33,
+                           "vs_team" : 1,
+                           "VPs" : 20,
+                           "wins" : 1,
+                           "nboards" : 6,
+                           "round" : 2
+                        },
+                        {
+                           "round" : 3,
+                           "wins" : 0,
+                           "nboards" : 6,
+                           "VPs" : 1,
+                           "IMPs" : -24,
+                           "vs_team" : 2
+                        }
+                     ]
+                  },
+                  "is_bam" : 0,
+                  "max_results_per_board" : 0,
+                  "is_barometer" : 0,
+                  "boards_per_round" : 6,
+                  "is_web" : 0,
+                  "highest_pairnum" : 4,
+                  "rounds" : 3,
+                  "letter" : "A",
+                  "modification_timestamp" : "2022-04-08T20:57:06"
+               }
+            },
+            "event_name" : "Friday Evening Pairs",
+            "rating" : "Club Masterpoint",
+            "stratify_by_avg_flag" : 0,
+            "club_game_type" : "Open",
+            "mp_rating" : {
+               "p-factor" : 1,
+               "t-factor" : 1.25,
+               "s-factor" : 0
+            },
+            "nsessions" : 1,
+            "consolation_flag" : 0,
+            "non_ACBL_flag" : 0,
+            "event_type_id" : 3,
+            "club_num" : "138248",
+            "session_num" : 1,
+            "modification_timestamp" : "2022-04-08T20:57:06",
+            "handicap_type_id" : 0,
+            "charity_table_sanction_fee" : 0,
+            "sanction" : "",
+            "club_session_num" : 15,
+            "event_scoring" : "Victory Points",
+            "table_sanction_fee" : 0,
+            "hand_set" : "SHUFFLE",
+            "session_name" : "Friday Eve",
+            "director" : "Eileen Milligan",
+            "tournament_flag" : 0,
+            "nstrats" : 1,
+            "final_session_flag" : 1,
+            "senior_event_flag" : 0,
+            "mp_award_revision_num" : 14,
+            "event_type" : "Home Style Pairs",
+            "combining_and_ranking" : [
+               [
+                  [
+                     "A"
+                  ]
+               ]
+            ],
+            "continuous_pairs_flag" : 0,
+            "date" : "April 8, 2022",
+            "strat" : [
+               {
+                  "ribbon_color" : "",
+                  "mpt_factor" : 1,
+                  "session_m_factor" : 1,
+                  "overall_award_depth" : 0,
+                  "pigmentation_breakdown" : {
+                     "overall" : [
+                        {
+                           "pct" : 100,
+                           "type" : "B",
+                           "mp" : 4
+                        }
+                     ],
+                     "section" : [
+                        {
+                           "type" : "B",
+                           "pct" : 100,
+                           "mp" : 1.5
+                        }
+                     ],
+                     "session" : [
+                        {
+                           "type" : "B",
+                           "pct" : 100,
+                           "mp" : 1.5
+                        }
+                     ]
+                  },
+                  "LM_eligibility" : "No Restriction",
+                  "ribbon_depth" : 0,
+                  "letter" : "A",
+                  "table_basis" : 0,
+                  "max_mp" : 0,
+                  "min_mp" : 0,
+                  "club_pct_open_rating" : 100,
+                  "first_overall_award" : 0,
+                  "event_m_factor" : 1
+               }
+            ],
+            "event_id" : 1,
+            "qual_event_code" : "",
+            "rating_id" : 1,
+            "club" : "Corvallis Duplicate Bridg",
+            "event_scoring_id" : 7,
+            "local_charity" : "",
+            "event_code" : ""
+         }
+      ],
+      "ACBLscore_min_compatible_version" : "7.47",
+      "creation_timestamp" : "2022-04-08T18:21:44",
+      "ACBLscore_version" : "8.33"
+   }
+]

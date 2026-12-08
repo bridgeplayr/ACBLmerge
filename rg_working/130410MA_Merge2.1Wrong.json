@@ -1,0 +1,31 @@
+{"teams":{
+"3":{"players":["Edna Funk","Ardi Berreth"]},
+"4":{"players":["Sandra Krantz","Marilee Fitzpatrick"]},
+"2":{"players":["Ellen Goodemoot","Delores Clark"]},
+"1":{"players":["Mary Fell","Ruby Miller"]}
+},
+"players":{
+"Sandra Krantz":{"pnum":"8838348","Award":"0.07"},
+"Delores Clark":{"pnum":"7507046","Award":"0.07"},
+"Ellen Goodemoot":{"Award":"0.07","pnum":"2283042"},
+"Ardi Berreth":{"Award":"0.11","pnum":null},
+"Edna Funk":{"Award":"0.11","pnum":"9527761"},
+"Marilee Fitzpatrick":{"pnum":"7386168","Award":"0.07"},
+"Ruby Miller":{"pnum":"5782775","Award":"0.18"},
+"Mary Fell":{"Award":"0.18","pnum":"8659427"}
+},
+"event":{
+"club":"Albany Duplicate Bridge C",
+"datestr":"April 10, 2013",
+"rating":"Club Masterpoint",
+"boardsPerRound":null,
+"final":1,
+"gametype":"teams",
+"hasCities":1,
+"clubnum":"196253",
+"gameformat":"WIN-LOSS",
+"mplimits":["300"],
+"fs":{"nFail":"3","geomean":231.763071393927,"ndata":4,"nNonMember":"1","mean":244.01},
+"event":"Non Life Master",
+"hasOverallRanks":0}
+}

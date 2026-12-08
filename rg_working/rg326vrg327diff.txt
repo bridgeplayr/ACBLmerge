@@ -1,0 +1,87 @@
+64a65,68
+> # 3.2.7 - 4/9/2022  Homestyle Victory Point wins calculation used "score_final" in the same way that
+> # Homestyle Win/Loss games.  This is wrong.  For VP games, wins must be summed round-by-round like
+> # any VP team game.
+> #
+266,273c270,278
+< 		$combined_sectsaref, $section_letter, $director, @mpt_factor, $section, $sanction,
+< 		$event_code, @sections, $date, $club_num, $club, $slash_date, $time, $direction,
+< 		$movement_type, $maximum_score, $board_top, @strat, $Overall_flag, $unit, $icc, $handicapped,
+< 		@stratlim, $nstrats, $MP_LIMITS, $pigpttype, @mpcolors, $is_howell, $Score_column,
+< 		$highest_pairnum, @topkeyslist, %sctnhash, %pairhash, $pct, $eligible, $ranking_together, 
+< 		$event_type, $event_scoring, $rounds, $boards_per_round, %teamhash, $nteams, $header_length, 
+< 		%matchhash, $have_matches, $score_final, $adjusted, $ishomestyle, $isteams, $ispairs, $isbam,
+< 		$isindy, $OfileIsOpen, @mp, @pg, $reason, $sra, $srb, $src, $ora, $orb, $orc, $qa, $qb, $qc );
+---
+> 		$combined_sectsaref, $section_letter, $director, @mpt_factor, $section, $sanction, $event_code,
+> 		@sections, $date, $club_num, $club, $slash_date, $time, $direction, $movement_type,
+> 		$maximum_score, $board_top, @strat, $Overall_flag, $unit, $icc, $handicapped, @stratlim,
+> 		$nstrats, $MP_LIMITS, $pigpttype, @mpcolors, $is_howell, $Score_column, $highest_pairnum,
+> 		@topkeyslist, %sctnhash, %pairhash, $pct, $eligible, $ranking_together, $event_type,
+> 		$event_type_id, $event_scoring, $event_scoring_id, $rounds, $boards_per_round, %teamhash,
+> 		$nteams, $header_length, %matchhash, $have_matches, $score_final, $adjusted, $ishomestyle,
+> 		$isteams, $ispairs, $isbam, $isindy, $OfileIsOpen, @mp, @pg, $reason, $sra, $srb, $src, $ora,
+> 		$orb, $orc, $qa, $qb, $qc );
+320a326,328
+> # switch to event_type_id instead of the string event_type ver 3.2.7
+> 	$event_type_id= $gm->{'event'}[$e]{'event_type_id'} ; # 0 -> Pairs, 1 -> Teams, 2 -> Individual, 
+> #																										 	 		3 -> Home Style Pairs, 4 -> BAM, 5 -> Series Winner
+407a416,428
+> 		$event_scoring_id = $gm->{'event'}[$e]{'event_scoring_id'} ;
+> 		# 0 ->  Matchpoints
+> 		# 1 ->  IMPs with computed datum
+> 		# 2 ->  Average IMPs
+> 		# 3 ->  Total IMPs
+> 		# 4 ->  Instant Matchpoints
+> 		# 5 ->  BAM Teams
+> 		# 6 ->  Win/Loss
+> 		# 7 ->  Victory Points
+> 		# 8 ->  Knockout
+> 		# 10 -> Series Winners
+> 		# 16 -> BAM Matchpoints
+> 		# 18 -> Compact KO
+477c498,499
+< 		if ( $event_type eq 'Pairs' ) {
+---
+> #		if ( $event_type eq 'Pairs' ) {
+> 		if ( $event_type_id == 0 ) {
+521c543,544
+< 		} elsif ( $event_type eq 'Teams' ) {
+---
+> #		} elsif ( $event_type eq 'Teams' ) {
+> 		} elsif ( $event_type_id == 1 ) {
+540c563,564
+< 		} elsif ( $event_type eq 'BAM' ) {
+---
+> #		} elsif ( $event_type eq 'BAM' ) {
+> 		} elsif ( $event_type_id == 4 ) {
+570c594,595
+< 		} elsif ( $event_type eq 'Home Style Pairs' ) {
+---
+> #		} elsif ( $event_type eq 'Home Style Pairs' ) {
+> 		} elsif ( $event_type_id == 3 ) {
+589c614,615
+< 		} elsif ( $event_type eq 'Individual' ) {
+---
+> #		} elsif ( $event_type eq 'Individual' ) {
+> 		} elsif ( $event_type_id == 2 ) {
+1569a1596
+> 		# get Award
+1620a1648
+> 		# get rank
+1668a1697
+> 		# get wins
+1671c1700
+< 		# or 'score_final' if homestyle
+---
+> 		# or 'score_final' if homestyle Win/Loss (no match table)
+1682a1712
+> 				if ($event_scoring_id == 6) { # Win/Loss, no match table
+1684c1714,1718
+< 				next ;
+---
+> 					next ; # no need to continue looping through round-by-round
+> 				}
+> 				elsif ($event_scoring_id == 7) { # Victory Points, must use match table
+> 					$wins += $matchhash{$team}[$rnd]{'wins'} ;
+> 				}

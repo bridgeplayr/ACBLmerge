@@ -1,0 +1,42 @@
+
+EVENT>Saturday Evening Pairs                                          |Page> 1
+------------------------,---------------------,----------------------- ---------
+DATE>December 31, 2022  |CLUB NO.>133876      | 12/31/2022 21:54
+---------------------,-- --------------------- -----------,---------------------
+DIR> Kevin Kacmarynsk|RATING>Club Masterpoint (100%, 80%, 80% Open)|GAME>WIN-LOSS
+----------,---------- ,-------------------------,--------- ---------------------
+ROUNDS> 4 |BDS/RD>  6 |MP LIMITS>None/1000/500  |CLUB>Salem Bridge Club
+---------- ----------- ------------------------- -------------------------------
+TEAMS IN STRAT A=5/B=4/C=0
+--------------------------,--------,----------------------,--------,-----,-------,-------,------------------,
+                          | Master |                      | Master |     |       |       |   Overall Rank   |
+ No Name                  | Points |Name                  | Points |  Flt|  Wins | Score |   A     B     C  |
+-------------------------- -------- ---------------------- -------- ----- ------- ------- ------------------ 
+    C Canoy                 0.33(A)|D Canoy                 0.33(A)|             |
+    Salem OR                       |Salem OR                       |             |
+  1 B (Jeanne) Hibler       0.33(A)|Ross Hibler             0.33(A)|  B      2   |   2.25   2/3   1/2    .   
+    Salem OR                       |Salem OR                       |             |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+    Christy Wiegel          0.33(A)|Jeff Wiegel             0.33(A)|             |
+    Dallas OR                      |Dallas OR                      |             |
+  2 Shirley Scofield        0.33(A)|Judith Kleen            0.33(A)|  B      2   |   2.25   2/3   1/2    .   
+    Salem OR                       |Salem OR                       |             |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+    P Michael Fagan         0.18   |Kevin Kacmarynski       0.18   |             |
+    McMinnville OR                 |Monmouth OR                    |             |
+  3 William Gille           0.18   |Laurie Naemura          0.18   |  B      2   |   1.75    .     .     .   
+    Salem OR                       |Salem OR                       |             |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+    Judy Lathrop            0.09   |Don Brockhaus           0.09   |             |
+    Salem OR                       |Salem OR                       |             |
+  4 Hayward D (Doug) Reed   0.09   |Karen Crooch            0.09   |  B      1   |   1.00    .     .     .   
+    Salem US                       |Salem OR                       |             |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+    Allison Drew            0.25(A)|Steven Drew             0.25(A)|             |
+    McMinnville OR (2/4)           |McMinnville OR (2/4)           |             |
+  5 Jean-Pierre Perchellet  0.38(A)|Michael Keeney          0.38(A)|  A      3   |   2.75    1     .     .   
+    Salem OR (3/4)                 |    (3/4)                      |             |
+    Donald Pitt             0.38(A)|Ellie Hall-Pitzer       0.38(A)|             |
+    Salem OR (3/4)                 |Keizer OR (3/4)                |             |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                                                   TOTALS   10.00   10.00
